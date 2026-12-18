@@ -78,7 +78,14 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 .grid i{display:block;border:1px solid var(--ln);background:var(--s2);transition:border-color .4s,background .4s;position:relative}
 .grid i.on{border-color:var(--lime);background:#B6FF3B24}
 .grid i.on::after{content:"";position:absolute;left:12%;top:14%;width:40%;height:8%;background:var(--lime)}
-.next{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px;padding:22px 24px;border:1px dashed var(--ln);border-radius:18px;color:var(--mut)}.next a{color:var(--acc);font-weight:700}
+.next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:20px;padding:22px 24px;border:1px dashed var(--ln);border-radius:18px;color:var(--mut)}
+.nt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;flex:1 1 320px}
+#sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:0 1 380px}
+#sub input[type=email]{flex:1 1 200px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--ink);font:inherit;font-size:16px}
+#sub input[type=email]:focus{outline:none;border-color:var(--mut)}
+#sub button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:none;color:var(--mut);font:inherit;font-weight:600;cursor:pointer}
+#sub button:hover{color:var(--ink);border-color:var(--mut)}
+#sub small{flex-basis:100%;font-size:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:16px}
 .card{background:var(--s1);border:1px solid var(--ln);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-height:250px;transition:border-color .3s,transform .3s}
 .card:hover{border-color:var(--mut);transform:translateY(-3px)}
@@ -105,7 +112,18 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 <div class="grid" id="grid" aria-hidden="true"></div>
 </a>
 
-<div class="next rv"><span class="pill soon"><span class="e">More tools on the way</span><span class="a">أدوات جديدة في الطريق</span></span><p><span class="e">We're building the next one now. Got a task you'd love to see gone? <a href="#contact">Tell us</a>.</span><span class="a">نشتغل الحين على الأداة الجاية. عندك مهمة تتمنى تختفي؟ <a href="#contact">علّمنا</a>.</span></p></div>
+<div class="next rv" id="soon">
+<div class="nt"><span class="pill soon"><span class="e">Coming soon</span><span class="a">قريباً</span></span>
+<p><span class="e">New tools are on the way. Leave your email and we'll let you know when they're out.</span><span class="a">أدوات جديدة في الطريق. اترك إيميلك ونعلّمك أول ما تنزل.</span></p></div>
+<form id="sub" action="https://formsubmit.co/hello@solutionbymh.com" method="POST">
+<input type="hidden" name="_subject" value="New sign-up: MH Solution coming soon">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+<label for="sub-email" class="sr">Email</label>
+<input id="sub-email" type="email" name="email" required placeholder="name@email.com" autocomplete="email">
+<button type="submit"><span class="e">Notify me</span><span class="a">علّمني</span></button>
+<small id="sub-msg" role="status"></small>
+</form>
+</div>
 </div></section>
 
 <style>
@@ -148,6 +166,12 @@ const lit=()=>G.forEach((g,i)=>g.classList.toggle('on',i<on));
 if(still){on=G.length;lit()}else setInterval(()=>{on=on>=G.length+4?0:on+1;lit()},260);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+const F=$('sub'),M=$('sub-msg'),ar=()=>R.lang==='ar';
+F.addEventListener('submit',async e=>{e.preventDefault();const em=$('sub-email');if(!em.checkValidity()){M.textContent=ar()?'اكتب إيميل صحيح.':'Enter a valid email.';return}
+const b=F.querySelector('button');b.disabled=true;M.textContent=ar()?'جاري الإرسال…':'Sending…';
+try{const r=await fetch('https://formsubmit.co/ajax/hello@solutionbymh.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:em.value,_subject:'New sign-up: MH Solution coming soon',_honey:F._honey.value})});if(!r.ok)throw 0;
+F.reset();M.textContent=ar()?'تم! بنعلّمك أول ما تنزل الأداة الجاية.':"You're on the list. We'll email you when the next tool is out."}
+catch(x){M.textContent=ar()?'ما قدرنا نرسل. جرّب مرة ثانية.':"Couldn't send that. Try again."}b.disabled=false});
 }
 </script>
 </body>
