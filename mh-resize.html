@@ -192,8 +192,9 @@ html[dir=rtl] .fl li::before{content:"←"}
 #fbf input,#fbf textarea{min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
 #fbf textarea{min-height:130px;resize:vertical}
 #fbf input:focus,#fbf textarea:focus{outline:none;border-color:var(--mut)}
-.rate{display:flex;gap:6px;border:0;padding:0;margin:0}
-.rate legend{font-size:14px;font-weight:600;margin-bottom:6px}
+.rate{border:0;padding:0;margin:0;min-width:0}
+.rate .opts{display:flex;flex-wrap:wrap;gap:6px}
+.rate legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
 .rate input{position:absolute;opacity:0;width:1px;height:1px}
 .rate span{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);font-size:20px;color:var(--mut);cursor:pointer;transition:all .15s}
 .rate input:checked+span{border-color:var(--lime);color:var(--acc);background:#B6FF3B24}
@@ -212,7 +213,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <fieldset class="rate"><legend><span class="e">How useful is MH Resize?</span><span class="a">قد إيش MH Resize مفيدة لك؟</span></legend>
-<label><input type="radio" name="rating" value="1" id="r1"><span aria-label="1">1</span></label><label><input type="radio" name="rating" value="2" id="r2"><span aria-label="2">2</span></label><label><input type="radio" name="rating" value="3" id="r3"><span aria-label="3">3</span></label><label><input type="radio" name="rating" value="4" id="r4"><span aria-label="4">4</span></label><label><input type="radio" name="rating" value="5" id="r5"><span aria-label="5">5</span></label>
+<div class="opts"><label><input type="radio" name="rating" value="1" id="r1"><span aria-label="1">1</span></label><label><input type="radio" name="rating" value="2" id="r2"><span aria-label="2">2</span></label><label><input type="radio" name="rating" value="3" id="r3"><span aria-label="3">3</span></label><label><input type="radio" name="rating" value="4" id="r4"><span aria-label="4">4</span></label><label><input type="radio" name="rating" value="5" id="r5"><span aria-label="5">5</span></label></div>
 </fieldset>
 <label for="fb-text"><span><span class="e">Your feedback</span><span class="a">ملاحظاتك</span></span><textarea id="fb-text" name="message" required></textarea></label>
 <div class="two">
