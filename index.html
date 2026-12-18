@@ -177,6 +177,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 
 <script>
 {
+const AB='https://abacus.jasoncameron.dev/hit/solutionbymh/',hit=k=>{try{fetch(AB+k,{keepalive:true,mode:'cors'}).catch(()=>{})}catch(e){}};
+try{if(!sessionStorage.getItem('mh-v')){sessionStorage.setItem('mh-v','1');hit('visits')}}catch(e){hit('visits')}
+hit('views-'+(location.pathname.replace(/^\/|\.html$/g,'')||'home'));
+document.querySelectorAll('a[data-dl]').forEach(a=>a.addEventListener('click',()=>{hit('dl-'+a.dataset.dl);hit('downloads')}));
 const R=document.documentElement,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const set=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'إم إتش سوليوشن':'MH Solution';try{localStorage.setItem('mh-lang',l)}catch(e){}};
 let sv=null;try{sv=localStorage.getItem('mh-lang')}catch(e){}

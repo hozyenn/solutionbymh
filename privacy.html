@@ -78,10 +78,12 @@ footer a{text-decoration:none}
 <h2><span class="e">MH Resize</span><span class="a">MH Resize</span></h2>
 <p><span class="e">MH Resize runs inside Adobe Illustrator on your computer. It does not connect to the internet, and it does not collect, send or sell any data. Your designs never leave your computer, and your settings (chosen sizes, saved logos, panel colours) are stored only on your computer.</span><span class="a">يعمل MH Resize داخل Adobe Illustrator على جهازك، ولا يتصل بالإنترنت، ولا يجمع أو يرسل أو يبيع أي بيانات. تصاميمك لا تغادر جهازك، وإعداداتك (المقاسات والشعارات المحفوظة وألوان اللوحة) تُحفظ على جهازك فقط.</span></p>
 <h2><span class="e">This website</span><span class="a">هذا الموقع</span></h2>
-<p><span class="e">solutionbymh.com uses no cookies, no analytics and no tracking. Your language and light or dark choice are saved only in your own browser.</span><span class="a">موقع solutionbymh.com لا يستخدم ملفات تعريف الارتباط ولا أدوات تحليل أو تتبع. اختيارك للغة والوضع الفاتح أو الداكن يُحفظ في متصفحك فقط.</span></p>
+<p><span class="e">solutionbymh.com uses no cookies and no tracking. To know how the site is doing, we count visits, page views and download clicks with an anonymous counter (Abacus). Only the totals are stored: no names, no emails, nothing that identifies you. Your language and light or dark choice are saved only in your own browser.</span><span class="a">موقع solutionbymh.com لا يستخدم ملفات تعريف الارتباط ولا التتبع. ولنعرف أداء الموقع، نعدّ الزيارات ومشاهدات الصفحات ونقرات التحميل بعدّاد مجهول الهوية (Abacus). نحفظ الأرقام الإجمالية فقط: بلا أسماء أو إيميلات أو أي شيء يعرّف بك. اختيارك للغة والوضع الفاتح أو الداكن يُحفظ في متصفحك فقط.</span></p>
 <p><span class="e">The site is hosted on GitHub Pages, fonts load from Google Fonts, and downloads come from GitHub. Like any website, these services receive your IP address and browser details when they send you a file. See the privacy policies of <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> and <a href="https://policies.google.com/privacy">Google</a>.</span><span class="a">الموقع مستضاف على GitHub Pages، والخطوط من Google Fonts، والتحميل من GitHub. وكأي موقع، تستلم هذه الخدمات عنوان IP وبيانات المتصفح عند إرسال الملفات. راجع سياسة الخصوصية لـ <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> و<a href="https://policies.google.com/privacy">Google</a>.</span></p>
 <h2><span class="e">Email sign-up</span><span class="a">التسجيل بالإيميل</span></h2>
 <p><span class="e">If you leave your email in the "Coming soon" box, it is sent to us through the form service FormSubmit and used only to tell you when new MH Solution tools are released. We never sell or share it. To be removed, email us and we'll delete it.</span><span class="a">إذا تركت إيميلك في خانة «قريباً»، يصلنا عن طريق خدمة النماذج FormSubmit، ونستخدمه فقط لنبلغك عند نزول أدوات MH Solution الجديدة. لا نبيعه ولا نشاركه مع أحد. ولحذفه، راسلنا ونحذفه.</span></p>
+<h2><span class="e">Feedback</span><span class="a">الملاحظات</span></h2>
+<p><span class="e">The feedback form on the MH Resize page sends your message, rating and, if you add them, your name and email to us through FormSubmit. We use them only to improve the tools and, if you ask, to reply. We never sell or share them.</span><span class="a">نموذج الملاحظات في صفحة MH Resize يرسل لنا رسالتك وتقييمك، واسمك وإيميلك إن أضفتهما، عن طريق FormSubmit. نستخدمها فقط لتحسين الأدوات وللرد عليك إن طلبت. لا نبيعها ولا نشاركها مع أحد.</span></p>
 <h2><span class="e">Questions</span><span class="a">أسئلة</span></h2>
 <p><a href="mailto:hello@solutionbymh.com">hello@solutionbymh.com</a></p>
 <p class="up"><span class="e">Last updated: December 2026</span><span class="a">آخر تحديث: ديسمبر ٢٠٢٦</span></p>
@@ -89,6 +91,10 @@ footer a{text-decoration:none}
 </div></main>
 <script>
 {
+const AB='https://abacus.jasoncameron.dev/hit/solutionbymh/',hit=k=>{try{fetch(AB+k,{keepalive:true,mode:'cors'}).catch(()=>{})}catch(e){}};
+try{if(!sessionStorage.getItem('mh-v')){sessionStorage.setItem('mh-v','1');hit('visits')}}catch(e){hit('visits')}
+hit('views-'+(location.pathname.replace(/^\/|\.html$/g,'')||'home'));
+document.querySelectorAll('a[data-dl]').forEach(a=>a.addEventListener('click',()=>{hit('dl-'+a.dataset.dl);hit('downloads')}));
 const R=document.documentElement,$=i=>document.getElementById(i);
 const set=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('mh-lang',l)}catch(e){}};
 let sv=null;try{sv=localStorage.getItem('mh-lang')}catch(e){}
