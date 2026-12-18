@@ -128,12 +128,24 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 
 <style>
 .about{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
-.about p{font-size:clamp(24px,3.4vw,40px);font-weight:700;line-height:1.3;letter-spacing:-.02em;max-width:980px}
-html[lang=ar] .about p{letter-spacing:0;line-height:1.6}
-.about p span span{color:var(--mut)}
+.about .g{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+.about .lb{color:var(--mut);font-size:15px;font-weight:600}
+.about h2{font-size:clamp(30px,4.6vw,56px);max-width:900px}
+.about h2 s{text-decoration:none;color:var(--mut);position:relative}
+.about h2 s::after{content:"";position:absolute;inset-inline:0;top:52%;height:.08em;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .9s .4s ease}
+html[dir=rtl] .about h2 s::after{transform-origin:right}
+.about .in h2 s::after{transform:scaleX(1)}
+.about p{color:var(--mut);font-size:clamp(17px,1.6vw,19px);max-width:620px;margin-top:22px}
+.about .sig{color:var(--ink);font-weight:700;margin-top:22px;display:block}
+@media(max-width:720px){.about .g{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="about" id="about"><div class="w">
-<p class="rv"><span class="e">Made by a designer, for designers. <span>Every tool starts as a real headache from a real studio, in Arabic and English.</span></span><span class="a">من مصمم، للمصممين. <span>كل أداة تبدأ من مشكلة حقيقية في شغل يومي حقيقي، بالعربي والإنجليزي.</span></span></p>
+<section class="about" id="about"><div class="w g">
+<span class="lb rv"><span class="e">The founder</span><span class="a">المؤسس</span></span>
+<div class="rv">
+<h2><span class="e">I spent 14 years <s>resizing</s> designing.</span><span class="a">قضيت ١٤ سنة <s>أغيّر مقاسات</s> أصمم.</span></h2>
+<p><span class="e">I'm Magdee Hozyen, a designer in Riyadh. After 14 years of campaigns in Arabic and English, I counted how much of my week went into resizing, renaming and re-exporting. Too much. MH Solution is my answer: small tools that give designers that time back.</span><span class="a">أنا مجدي حزين، مصمم في الرياض. بعد ١٤ سنة من الحملات بالعربي والإنجليزي، حسبت كم من أسبوعي يروح في تغيير المقاسات والأسماء والتصدير. كثير. وMH Solution هو جوابي: أدوات صغيرة ترجّع للمصمم وقته.</span></p>
+<span class="sig"><span class="e">Magdee Hozyen, founder</span><span class="a">مجدي حزين، المؤسس</span></span>
+</div>
 </div></section>
 
 <style>
