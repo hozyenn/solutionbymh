@@ -94,7 +94,7 @@ const rows=(el,items)=>{const m=Math.max(1,...items.map(x=>x[1]));$(el).innerHTM
 async function load(){
 const [dl,v,fb,zxp,mac,win,home,mr,pr,te]=await Promise.all(['downloads','visits','feedback','dl-zxp','dl-mac','dl-win','views-home','views-mh-resize','views-privacy','views-terms'].map(get));
 $('t-dl').textContent=nf.format(dl);$('t-v').textContent=nf.format(v);$('t-fb').textContent=nf.format(fb);
-rows('r-dl',[['.zxp (Mac and Windows)',zxp],['Mac zip',mac],['Windows zip',win]]);
+rows('r-dl',[['Mac',mac],['Windows',win],['.zxp (old button)',zxp]].filter(x=>x[0]!=='.zxp (old button)'||x[1]>0));
 rows('r-pv',[['Home',home],['MH Resize',mr],['Privacy',pr],['Terms',te]]);
 $('up').textContent='Updated '+new Date().toLocaleString()+'. Refreshes every minute.'}
 load();setInterval(load,60000);
