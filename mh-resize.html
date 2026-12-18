@@ -158,6 +158,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 .steps li{counter-increment:s;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#B6FF3B2e;color:var(--acc);font-weight:800;margin-bottom:14px}
 .steps b{display:block;margin-bottom:4px}.steps p{color:var(--mut);font-size:15px}
+.sec{margin:16px 0 0;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px}.sec h3{font-size:17px;margin:0 0 4px}.sec>p{color:var(--mut);font-size:15px;margin:0 0 14px}.sec .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.sec h4{font-size:15px;margin:0 0 6px;color:var(--acc)}.sec ol{margin:0;padding-inline-start:20px;color:var(--mut);font-size:15px;line-height:1.6}
 .dlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:36px}
 .dlg video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ln);background:#000}
 .dls{display:grid;gap:10px}.dls .btn{justify-content:space-between}.dls small{color:var(--mut);font-weight:500}
@@ -180,6 +181,22 @@ html[dir=rtl] .fl li::before{content:"←"}
 <li class="rv"><b><span class="e">Run the installer</span><span class="a">شغّل ملف التثبيت</span></b><p><span class="e">Mac: Install on Mac.command. Windows: Install on Windows.bat.</span><span class="a">ماك: Install on Mac.command. ويندوز: Install on Windows.bat.</span></p></li>
 <li class="rv"><b><span class="e">Open</span><span class="a">افتحها</span></b><p>Window › Extensions › MH Resize Free Full</p></li>
 </ol>
+<div class="sec rv">
+<h3><span class="e">If your computer blocks the installer</span><span class="a">إذا جهازك منع ملف التثبيت</span></h3>
+<p><span class="e">This is normal for small independent tools. MH Resize works offline and doesn't touch your files. Allow it once:</span><span class="a">هذا طبيعي مع الأدوات المستقلة الصغيرة. MH Resize تشتغل بدون إنترنت وما تلمس ملفاتك. اسمح لها مرة وحدة بس:</span></p>
+<div class="cols">
+<div><h4>Mac</h4><ol>
+<li><span class="e">When you see "Not Opened", click Done.</span><span class="a">لما تطلع رسالة "Not Opened"، اضغط Done.</span></li>
+<li><span class="e">Open System Settings › Privacy &amp; Security.</span><span class="a">افتح System Settings ‹ Privacy &amp; Security.</span></li>
+<li><span class="e">Scroll down and click Open Anyway next to "Install on Mac.command".</span><span class="a">انزل تحت واضغط Open Anyway جنب "Install on Mac.command".</span></li>
+<li><span class="e">Confirm with your Mac password, then click Open.</span><span class="a">أكّد بكلمة مرور الماك، وبعدين اضغط Open.</span></li>
+</ol></div>
+<div><h4>Windows</h4><ol>
+<li><span class="e">If "Windows protected your PC" appears, click More info.</span><span class="a">إذا طلعت رسالة "Windows protected your PC"، اضغط More info.</span></li>
+<li><span class="e">Click Run anyway.</span><span class="a">اضغط Run anyway.</span></li>
+</ol></div>
+</div>
+</div>
 </div></section>
 
 <style>
