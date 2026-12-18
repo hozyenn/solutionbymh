@@ -131,6 +131,16 @@ html[dir=rtl] .fl li::before{content:"←"}
 </div></section>
 
 <style>
+.vid{padding:0 0 clamp(64px,9vw,120px)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ln);background:#000}
+.vid p{color:var(--mut);margin-top:12px;font-size:15px}
+</style>
+<section class="vid" id="features-video"><div class="w rv">
+<video controls preload="none" playsinline poster="media/features.jpg"><source src="media/features.mp4" type="video/mp4"></video>
+<p><span class="e">See every feature in action.</span><span class="a">شوف كل المزايا وهي تشتغل.</span></p>
+</div></section>
+
+<style>
 .plans{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
 .pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px}
 .pl{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
@@ -159,9 +169,23 @@ html[dir=rtl] .fl li::before{content:"←"}
 .steps li{counter-increment:s;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#B6FF3B2e;color:var(--acc);font-weight:800;margin-bottom:14px}
 .steps b{display:block;margin-bottom:4px}.steps p{color:var(--mut);font-size:15px}
+.dlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:36px}
+.dlg video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ln);background:#000}
+.dls{display:grid;gap:10px}.dls .btn{justify-content:space-between}.dls small{color:var(--mut);font-weight:500}
+.dls a.gh{color:var(--mut);font-size:14px;margin-top:6px}
+@media(max-width:860px){.dlg{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="inst" id="install"><div class="w">
 <h2 class="rv"><span class="e">Installed in <span class="l">2 minutes.</span></span><span class="a">جاهزة خلال <span class="l">دقيقتين.</span></span></h2>
+<div class="dlg rv">
+<video controls preload="none" playsinline poster="media/explanation.jpg"><source src="media/explanation.mp4" type="video/mp4"></video>
+<div class="dls">
+<a class="btn p" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize.zxp"><span><span class="e">Download for Mac and Windows</span><span class="a">حمّلها لماك وويندوز</span></span><small style="color:#0B0B0F">.zxp</small></a>
+<a class="btn" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Mac.zip"><span><span class="e">Mac installer</span><span class="a">ملف التثبيت لماك</span></span><small>.zip</small></a>
+<a class="btn" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Windows.zip"><span><span class="e">Windows installer</span><span class="a">ملف التثبيت لويندوز</span></span><small>.zip</small></a>
+<a class="gh" href="https://github.com/hozyenn/mh-resize"><span class="e">MH Resize on GitHub →</span><span class="a">كل الإصدارات على GitHub ←</span></a>
+</div>
+</div>
 <ol class="steps">
 <li class="rv"><b><span class="e">Download</span><span class="a">حمّل الملف</span></b><p><span class="e">One .zxp for Mac and Windows.</span><span class="a">ملف zxp. واحد يشتغل على ماك وويندوز.</span></p></li>
 <li class="rv"><b><span class="e">Close Illustrator</span><span class="a">أغلق Illustrator</span></b><p><span class="e">So the extension can be added.</span><span class="a">عشان تنضاف الإضافة بدون مشاكل.</span></p></li>
