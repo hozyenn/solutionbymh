@@ -218,6 +218,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 #fbf button{justify-self:start;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 #fbf button:hover{border-color:var(--mut)}
+.fbn{color:var(--mut);font-size:13px;margin:-6px 0 0}
 #fb-msg{font-size:15px;color:var(--mut)}
 </style>
 <section class="fb" id="feedback"><div class="w">
@@ -227,6 +228,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 <input type="hidden" name="_subject" value="MH Resize feedback">
 <input type="hidden" name="_next" value="https://solutionbymh.com/mh-resize.html?feedback=1#feedback">
 <input type="hidden" name="_template" value="table">
+<input type="hidden" name="_autoresponse" value="Thanks for trying MH Resize and taking the time to write. We read every message, and if you need a reply we&#x27;ll get back to you soon.&#10;&#10;شكراً إنك جربت MH Resize وأخذت من وقتك وكتبت لنا. نقرأ كل رسالة، ولو تحتاج رد بنتواصل معك قريب.&#10;&#10;— Magdee Hozyen, MH Solution&#10;solutionbymh.com">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <fieldset class="rate"><legend><span class="e">How useful is MH Resize?</span><span class="a">قد إيش MH Resize مفيدة لك؟</span></legend>
 <div class="opts"><label><input type="radio" name="rating" value="1" id="r1"><span aria-label="1">1</span></label><label><input type="radio" name="rating" value="2" id="r2"><span aria-label="2">2</span></label><label><input type="radio" name="rating" value="3" id="r3"><span aria-label="3">3</span></label><label><input type="radio" name="rating" value="4" id="r4"><span aria-label="4">4</span></label><label><input type="radio" name="rating" value="5" id="r5"><span aria-label="5">5</span></label></div>
@@ -234,9 +236,10 @@ html[dir=rtl] .fl li::before{content:"←"}
 <label for="fb-text"><span><span class="e">Your feedback</span><span class="a">ملاحظاتك</span></span><textarea id="fb-text" name="message" required></textarea></label>
 <div class="two">
 <label for="fb-name"><span><span class="e">Name (optional)</span><span class="a">الاسم (اختياري)</span></span><input id="fb-name" name="name" autocomplete="name"></label>
-<label for="fb-email"><span><span class="e">Email, if you'd like a reply</span><span class="a">إيميلك، لو تبغى نرد عليك</span></span><input id="fb-email" type="email" name="email" autocomplete="email" placeholder="name@email.com"></label>
+<label for="fb-email"><span><span class="e">Your email</span><span class="a">إيميلك</span></span><input id="fb-email" type="email" name="email" autocomplete="email" placeholder="name@email.com" required></label>
 </div>
 <button type="submit"><span class="e">Send feedback</span><span class="a">أرسل ملاحظاتك</span></button>
+<p class="fbn"><span class="e">You'll get a quick confirmation by email.</span><span class="a">بتوصلك رسالة تأكيد على إيميلك.</span></p>
 <p id="fb-msg" role="status"></p>
 </form>
 </div></section>
@@ -287,11 +290,9 @@ const FB=$('fbf'),FM=$('fb-msg'),isar=()=>R.lang==='ar',fbok=()=>{FM.textContent
 if(location.search.includes('feedback=1'))fbok();
 FB.addEventListener('submit',async e=>{e.preventDefault();const t=$('fb-text'),em=$('fb-email');
 if(!t.value.trim()){FM.textContent=isar()?'اكتب ملاحظتك أولاً.':'Write your feedback first.';t.focus();return}
-if(em.value&&!em.checkValidity()){FM.textContent=isar()?'الإيميل غير صحيح.':'That email doesn\'t look right.';em.focus();return}
+if(!em.value.trim()||!em.checkValidity()){FM.textContent=isar()?'اكتب إيميل صحيح عشان توصلك رسالة تأكيد.':'Add a valid email so we can send you a confirmation.';em.focus();return}
 const b=FB.querySelector('button');b.disabled=true;FM.textContent=isar()?'جاري الإرسال…':'Sending…';
-const d=Object.fromEntries(new FormData(FB));delete d._next;
-try{const c=new AbortController(),to=setTimeout(()=>c.abort(),10000);const r=await fetch('https://formsubmit.co/ajax/hello@solutionbymh.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});clearTimeout(to);if(!r.ok)throw 0;hit('feedback');FB.reset();fbok()}
-catch(x){hit('feedback');FB.submit();return}b.disabled=false});
+hit('feedback');setTimeout(()=>FB.submit(),150)});
 
 fetch('https://abacus.jasoncameron.dev/get/solutionbymh/downloads').then(r=>r.ok?r.json():null).then(j=>{const n=j&&j.value||0;if(n>=1000){$('dlc-n').textContent=new Intl.NumberFormat(R.lang==='ar'?'ar-SA':'en').format(n)+'+';$('dlc').hidden=false}}).catch(()=>{});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
