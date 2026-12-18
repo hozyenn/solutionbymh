@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solutionbymh.com/sitemap.xml
