@@ -129,6 +129,8 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 <p><span class="e">New tools are on the way. Leave your email and we'll let you know when they're out.</span><span class="a">أدوات جديدة في الطريق. اترك إيميلك ونعلّمك أول ما تنزل.</span></p></div>
 <form id="sub" action="https://formsubmit.co/hello@solutionbymh.com" method="POST">
 <input type="hidden" name="_subject" value="New sign-up: MH Solution coming soon">
+<input type="hidden" name="_next" value="https://solutionbymh.com/?subscribed=1#soon">
+<input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 <label for="sub-email" class="sr">Email</label>
 <input id="sub-email" type="email" name="email" required placeholder="name@email.com" autocomplete="email">
@@ -192,11 +194,13 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)
 const AR='٠١٢٣٤٥٦٧٨٩',cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,ar=/[٠-٩]/.test(el.textContent);if(still)return;let n=1;const t=setInterval(()=>{n+=1;el.textContent=ar?String(n).replace(/\d/g,d=>AR[d]):n;if(n>=100)clearInterval(t)},14)}),{threshold:.6});
 document.querySelectorAll('.ct40').forEach(el=>cio.observe(el));
 const F=$('sub'),M=$('sub-msg'),ar=()=>R.lang==='ar';
+if(location.search.includes('subscribed=1')){M.textContent=ar()?'تم! بنعلّمك أول ما تنزل الأداة الجاية.':"You're on the list. We'll email you when the next tool is out."}
 F.addEventListener('submit',async e=>{e.preventDefault();const em=$('sub-email');if(!em.checkValidity()){M.textContent=ar()?'اكتب إيميل صحيح.':'Enter a valid email.';return}
 const b=F.querySelector('button');b.disabled=true;M.textContent=ar()?'جاري الإرسال…':'Sending…';
-try{const r=await fetch('https://formsubmit.co/ajax/hello@solutionbymh.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:em.value,_subject:'New sign-up: MH Solution coming soon',_honey:F._honey.value})});if(!r.ok)throw 0;
-F.reset();M.textContent=ar()?'تم! بنعلّمك أول ما تنزل الأداة الجاية.':"You're on the list. We'll email you when the next tool is out."}
-catch(x){M.textContent=ar()?'ما قدرنا نرسل. جرّب مرة ثانية.':"Couldn't send that. Try again."}b.disabled=false});
+const done=()=>{M.textContent=ar()?'تم! بنعلّمك أول ما تنزل الأداة الجاية.':"You're on the list. We'll email you when the next tool is out."};
+try{const c=new AbortController(),to=setTimeout(()=>c.abort(),10000);const r=await fetch('https://formsubmit.co/ajax/hello@solutionbymh.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:em.value,_subject:'New sign-up: MH Solution coming soon',_honey:F._honey.value})});clearTimeout(to);if(!r.ok)throw 0;
+F.reset();done()}
+catch(x){F.submit();return}b.disabled=false});
 }
 </script>
 </body>
