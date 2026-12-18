@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MH Solution</title>
+<meta name="description" content="MH Solution builds tools that take the repetitive work off designers. Meet MH Resize for Adobe Illustrator. Stop resizing, start designing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F6F2,#0B0B0F);--s1:light-dark(#FFFFFF,#131319);--s2:light-dark(#ECECE6,#1B1B23);--ln:light-dark(#DEDED7,#2A2A35);--ln2:light-dark(#0B0B0F14,#ffffff0d);--ink:light-dark(#0B0B0F,#F2F2F5);--ink2:light-dark(#33333D,#C9C9D4);--mut:light-dark(#5E5E6B,#8A8A99);--lime:#B6FF3B;--acc:light-dark(#3F6B00,#B6FF3B);--knob:light-dark(#0B0B0F,#FFFFFF)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:Cairo,system-ui,sans-serif;font-size:17px}
+html[lang=en] .a,html[lang=ar] .e{display:none!important}
+h1,h2,h3{margin:0;line-height:1.02;font-weight:800;letter-spacing:-.03em}h2{font-size:clamp(32px,5vw,56px)}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.2}
+p{margin:0}a{color:inherit}.l{color:var(--acc)}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--s1);transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--mut);transform:translateY(-1px)}.btn.p{background:var(--lime);border-color:var(--lime);color:#0B0B0F}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:80px}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>{const r=document.documentElement;r.classList.add('js');let t=null;try{t=localStorage.getItem('mh-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln2)}
+nav .w{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mut);font-weight:500;font-size:15px}.links a:hover{color:var(--ink)}
+#lang,#thm{min-height:40px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);font:700 14px Cairo,Inter,sans-serif;cursor:pointer}
+#thm{display:grid;place-items:center;padding:0;width:44px}#thm svg{width:18px;height:18px}
+:root[data-theme=light] #thm .sun,:root:not([data-theme=light]) #thm .moon{display:none}
+@media(max-width:720px){.links{display:none}#thm{margin-inline-start:auto}}
+</style>
+<nav aria-label="Main"><div class="w">
+<a class="brand" href="#top" aria-label="MH Solution home">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" fill="none" stroke="#B6FF3B" stroke-width="1.6"/><g fill="#B6FF3B"><rect x="1" y="1" width="6" height="6"/><rect x="21" y="21" width="6" height="6"/></g><g fill="currentColor"><rect x="21" y="1" width="6" height="6"/><rect x="1" y="21" width="6" height="6"/></g></svg>
+MH Solution</a>
+<div class="links">
+<a href="#tool"><span class="e">MH Resize</span><span class="a">MH Resize</span></a>
+<a href="#plans"><span class="e">Plans</span><span class="a">الباقات</span></a>
+<a href="#install"><span class="e">Install</span><span class="a">التثبيت</span></a>
+<a href="#contact"><span class="e">Contact</span><span class="a">تواصل معنا</span></a>
+</div>
+<button id="thm" type="button" aria-label="Switch light or dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button id="lang" type="button" aria-label="Switch language"><span class="e">عربي</span><span class="a">EN</span></button>
+</div></nav>
+
+<style>
+.hero{padding:clamp(48px,9vw,120px) 0 clamp(56px,8vw,100px);position:relative}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--mut);border:1px solid var(--ln);border-radius:99px;padding:6px 14px;margin-bottom:26px}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:bl 2s infinite}
+@keyframes bl{50%{opacity:.25}}
+.hero h1{font-size:clamp(48px,8.4vw,104px)}
+.hero .lead{color:var(--mut);font-size:clamp(17px,1.6vw,19px);max-width:460px;margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.grid i{display:block;border:1px solid var(--ln);background:var(--s1);transition:border-color .4s,background .4s,box-shadow .4s;position:relative}
+.grid i.on{border-color:var(--lime);background:#B6FF3B24}
+.grid i.on::after{content:"";position:absolute;left:12%;top:14%;width:40%;height:8%;background:var(--lime)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.grid{max-width:420px}}
+</style>
+<header class="hero" id="top"><div class="w">
+<div>
+<span class="tag"><b></b><span class="e">MH Resize for Adobe Illustrator</span><span class="a">MH Resize لبرنامج Adobe Illustrator</span></span>
+<h1><span class="e">Stop resizing.<br><span class="l">Start designing.</span></span><span class="a">ودّع تعديل المقاسات.<br><span class="l">وخلّك في الإبداع.</span></span></h1>
+<p class="lead"><span class="e">One design in. Every campaign size out. Social, GDN, POSM and flex, in seconds.</span><span class="a">صمّم مرة وحدة، وخلّ MH Resize يجهّز لك كل مقاسات حملتك: سوشيال، إعلانات جوجل، مطبوعات نقاط البيع والفلكس، في ثوانٍ.</span></p>
+<div class="cta">
+<a class="btn p" href="#install"><span class="e">Download free</span><span class="a">حمّلها مجاناً</span></a>
+<a class="btn" href="#tool"><span class="e">See how it works</span><span class="a">شوف كيف تشتغل</span></a>
+</div>
+</div>
+<div class="grid" id="grid" aria-hidden="true"></div>
+</div></header>
+
+<style>
+.tool{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
+.tool .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sub{color:var(--mut);font-size:18px;margin-top:16px;max-width:480px}
+.fl{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:4px}
+.fl li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--ln)}
+.fl li::before{content:"→";color:var(--acc);font-weight:800}
+html[dir=rtl] .fl li::before{content:"←"}
+.fl b{display:block}.fl span span{color:var(--mut)}
+.panel{background:var(--s1);border:1px solid var(--ln);border-radius:16px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.ph i{width:10px;height:10px;border-radius:50%;background:var(--ln);display:block}
+.pb{padding:20px;display:grid;gap:18px}
+.sl label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}
+.sl label output{color:var(--acc);font-weight:700}
+.tr{height:6px;border-radius:9px;background:var(--s2);position:relative}
+.tr b{position:absolute;inset-block:0;inset-inline-start:0;border-radius:9px;background:var(--lime);transition:width .9s cubic-bezier(.6,0,.2,1)}
+.tr b::after{content:"";position:absolute;inset-inline-end:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--knob)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:6px 12px;border-radius:8px;background:var(--s2);border:1px solid var(--ln);transition:all .3s}
+.chips span.on{border-color:var(--lime);color:var(--acc)}
+.pf{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
+.pf b{background:var(--lime);color:#0B0B0F;padding:8px 14px;border-radius:8px;font-size:13px}
+@media(max-width:860px){.tool .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tool" id="tool"><div class="w">
+<div>
+<h2 class="rv"><span class="e">Three sliders.<br><span class="l">Zero busywork.</span></span><span class="a">ثلاث أدوات تحكّم بس.<br><span class="l">والباقي علينا.</span></span></h2>
+<p class="sub rv"><span class="e">MH Resize knows the rules you follow every day, and applies them for you.</span><span class="a">MH Resize يعرف القواعد اللي تطبّقها كل يوم بيدك، ويطبّقها عنك بضغطة زر.</span></p>
+<ul class="fl">
+<li class="rv"><span><b><span class="e">Right logo, every size</span><span class="a">الشعار الصح لكل مقاس</span></b><span><span class="e">Wide, vertical or normal, picked by shape.</span><span class="a">عريض أو طولي أو عادي، يختاره تلقائياً حسب شكل التصميم.</span></span></span></li>
+<li class="rv"><span><b><span class="e">Safe areas built in</span><span class="a">هوامش الأمان محسوبة</span></b><span><span class="e">Flex, POSM, social and Snapchat margins.</span><span class="a">للفلكس ومطبوعات نقاط البيع والسوشيال وسناب شات، بدون ما تقيس شيء.</span></span></span></li>
+<li class="rv"><span><b><span class="e">Arabic that breaks right</span><span class="a">نصوص عربية مرتّبة</span></b><span><span class="e">1–3 line taglines with optional kashida.</span><span class="a">ينقسم النص لسطر أو سطرين أو ثلاثة، مع كشيدة اختيارية تخلّي الأسطر متساوية.</span></span></span></li>
+<li class="rv"><span><b><span class="e">Export, sorted</span><span class="a">تصدير مرتّب</span></b><span><span class="e">AI, PDF, PNG, JPG, each in its own folder.</span><span class="a">AI وPDF وPNG وJPG، وكل نوع في مجلده الخاص.</span></span></span></li>
+</ul>
+</div>
+<div class="panel rv" aria-label="Animated preview of the MH Resize panel" role="img">
+<div class="ph"><i></i><i></i><i></i><span style="margin-inline-start:8px">MH Resize</span></div>
+<div class="pb">
+<div class="chips" id="chips"><span>Digital</span><span>GDN</span><span>POSM</span><span>Flex</span><span>Snapchat</span></div>
+<div class="sl"><label><span class="e">Logo</span><span class="a">الشعار</span><output id="o0">40%</output></label><div class="tr"><b id="b0" style="width:40%"></b></div></div>
+<div class="sl"><label><span class="e">Tagline</span><span class="a">الشعار النصي</span><output id="o1">70%</output></label><div class="tr"><b id="b1" style="width:70%"></b></div></div>
+<div class="sl"><label><span class="e">Main object</span><span class="a">العنصر الرئيسي</span><output id="o2">55%</output></label><div class="tr"><b id="b2" style="width:55%"></b></div></div>
+</div>
+<div class="pf"><span id="cnt">12 artboards</span><b><span class="e">Resize all</span><span class="a">جهّز كل المقاسات</span></b></div>
+</div>
+</div></section>
+
+<style>
+.plans{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px}
+.pl{background:var(--s1);border:1px solid var(--ln);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.pl.pro{border-color:var(--lime)}
+.pl h3{font-size:26px}.pl .pr{color:var(--mut)}
+.pl ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--ink2)}
+.pl li::before{content:"✓  ";color:var(--acc);font-weight:800}
+.pl .btn{align-self:flex-start;margin-top:auto}
+.badge{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;background:#B6FF3B2e;color:var(--acc)}
+</style>
+<section class="plans" id="plans"><div class="w">
+<h2 class="rv"><span class="e">Free to start.</span><span class="a">ابدأ مجاناً، بدون أي التزام.</span></h2>
+<div class="pg">
+<div class="pl rv"><h3>Free</h3><p class="pr"><span class="e">Everything you need to resize a campaign.</span><span class="a">كل اللي تحتاجه عشان تجهّز مقاسات حملتك.</span></p>
+<ul><li><span class="e">All size groups and custom sizes</span><span class="a">كل المقاسات، وتقدر تضيف مقاساتك الخاصة</span></li><li><span class="e">Smart logo and safe areas</span><span class="a">شعار ذكي وهوامش أمان</span></li><li><span class="e">Three scale sliders</span><span class="a">ثلاث أدوات للتحكم بالحجم</span></li><li><span class="e">AI, PDF, PNG, JPG export</span><span class="a">تصدير AI وPDF وPNG وJPG</span></li></ul>
+<a class="btn" href="#install"><span class="e">Download free</span><span class="a">حمّلها مجاناً</span></a></div>
+<div class="pl pro rv"><span class="badge"><span class="e">Coming soon</span><span class="a">قريباً</span></span><h3>Pro</h3><p class="pr"><span class="e">For teams shipping campaigns every week.</span><span class="a">للفرق اللي عندها حملات كل أسبوع.</span></p>
+<ul><li><span class="e">Everything in Free</span><span class="a">كل مزايا النسخة المجانية</span></li><li><span class="e">Live Preview panel</span><span class="a">معاينة مباشرة قبل التنفيذ</span></li><li><span class="e">CTA and Website checks, custom colours</span><span class="a">خيارات زر الإجراء والموقع، وألوانك الخاصة</span></li><li><span class="e">Separate files per size group</span><span class="a">ملف مستقل لكل مجموعة مقاسات</span></li></ul>
+<a class="btn p" href="#contact"><span class="e">Get early access</span><span class="a">سجّل للنسخة المبكرة</span></a></div>
+</div>
+</div></section>
+
+<style>
+.inst{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#B6FF3B2e;color:var(--acc);font-weight:800;margin-bottom:14px}
+.steps b{display:block;margin-bottom:4px}.steps p{color:var(--mut);font-size:15px}
+</style>
+<section class="inst" id="install"><div class="w">
+<h2 class="rv"><span class="e">Installed in <span class="l">2 minutes.</span></span><span class="a">جاهزة خلال <span class="l">دقيقتين.</span></span></h2>
+<ol class="steps">
+<li class="rv"><b><span class="e">Download</span><span class="a">حمّل الملف</span></b><p><span class="e">One .zxp for Mac and Windows.</span><span class="a">ملف zxp. واحد يشتغل على ماك وويندوز.</span></p></li>
+<li class="rv"><b><span class="e">Close Illustrator</span><span class="a">أغلق Illustrator</span></b><p><span class="e">So the extension can be added.</span><span class="a">عشان تنضاف الإضافة بدون مشاكل.</span></p></li>
+<li class="rv"><b><span class="e">Install</span><span class="a">ثبّتها</span></b><p><span class="e">Drop the file into a free ZXP installer.</span><span class="a">اسحب الملف إلى أي برنامج تثبيت ZXP مجاني.</span></p></li>
+<li class="rv"><b><span class="e">Open</span><span class="a">افتحها</span></b><p>Window › Extensions › MH Resize</p></li>
+</ol>
+</div></section>
+
+<style>
+.ct{padding:clamp(72px,10vw,140px) 0 40px;border-top:1px solid var(--ln2);text-align:center}
+.ct .m{display:inline-block;margin-top:20px;font-size:clamp(28px,5.6vw,64px);font-weight:800;letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;transition:color .2s}
+.ct .m:hover{color:var(--acc)}
+.ct .sub{margin:14px auto 0}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(64px,9vw,110px);padding-top:20px;border-top:1px solid var(--ln);font-size:14px;color:var(--mut);text-align:start}
+</style>
+<section class="ct" id="contact"><div class="w">
+<h2 class="rv"><span class="e">Got a design chore?</span><span class="a">فيه شغلة في التصميم تضيّع وقتك؟</span></h2>
+<p class="sub rv"><span class="e">Tell us. The next tool might be built for it.</span><span class="a">علّمنا عنها، يمكن تكون أداتنا الجاية مصمّمة لها.</span></p>
+<a class="m rv" href="mailto:hello@solutionbymh.com">hello@solutionbymh.com</a>
+<footer><span>© <span id="yr">2026</span> MH Solution</span><span>solutionbymh.com</span></footer>
+</div></section>
+
+<script>
+{
+const R=document.documentElement,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const set=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'إم إتش سوليوشن':'MH Solution';try{localStorage.setItem('mh-lang',l)}catch(e){};cnt()};
+const A=[1,.56,1.9,.6,.8,2.4,1,.35,1.5,.56,1,2];
+$('grid').innerHTML=A.map(r=>`<i style="aspect-ratio:${r}"></i>`).join('');
+const G=[...$('grid').children];let on=0;
+const lit=()=>{G.forEach((g,i)=>g.classList.toggle('on',i<on));};
+const cnt=()=>{$('cnt').textContent=R.lang==='ar'?'١٢ مقاس':'12 artboards'};
+let sv=null;try{sv=localStorage.getItem('mh-lang')}catch(e){}
+set(sv||((navigator.language||'').startsWith('ar')?'ar':'en'));
+$('lang').addEventListener('click',()=>set(R.lang==='ar'?'en':'ar'));
+$('yr').textContent=new Date().getFullYear();
+const th=t=>{R.dataset.theme=t;try{localStorage.setItem('mh-theme',t)}catch(e){}};
+let st=null;try{st=localStorage.getItem('mh-theme')}catch(e){}
+R.dataset.theme=st||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
+$('thm').addEventListener('click',()=>th(R.dataset.theme==='light'?'dark':'light'));
+const C=[...$('chips').children];let ci=0;
+const sl=()=>{[0,1,2].forEach(i=>{const v=Math.round(25+Math.random()*70);$('b'+i).style.width=v+'%';$('o'+i).textContent=v+'%'});C.forEach((c,j)=>c.classList.toggle('on',j===ci));ci=(ci+1)%C.length};
+if(still){on=G.length;lit();C[0].classList.add('on')}else{
+setInterval(()=>{on=on>=G.length+4?0:on+1;lit()},260);
+sl();setInterval(sl,2200)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+}
+</script>
+</body>
+</html>
