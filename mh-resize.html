@@ -172,6 +172,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 <a class="btn p" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize.zxp" data-dl="zxp"><span><span class="e">Download for Mac and Windows</span><span class="a">حمّلها لماك وويندوز</span></span><small style="color:#0B0B0F">.zxp</small></a>
 <a class="btn" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Mac.zip" data-dl="mac"><span><span class="e">Mac installer</span><span class="a">ملف التثبيت لماك</span></span><small>.zip</small></a>
 <a class="btn" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Windows.zip" data-dl="win"><span><span class="e">Windows installer</span><span class="a">ملف التثبيت لويندوز</span></span><small>.zip</small></a>
+<p id="dlc" hidden style="color:var(--mut);font-size:14px;margin:2px 0 0"><b id="dlc-n" style="color:var(--ink)"></b> <span class="e">downloads so far</span><span class="a">تحميل حتى الآن</span></p>
 <a class="gh" href="https://github.com/hozyenn/mh-resize"><span class="e">MH Resize on GitHub →</span><span class="a">كل الإصدارات على GitHub ←</span></a>
 </div>
 </div>
@@ -276,6 +277,8 @@ const b=FB.querySelector('button');b.disabled=true;FM.textContent=isar()?'جار
 const d=Object.fromEntries(new FormData(FB));delete d._next;
 try{const c=new AbortController(),to=setTimeout(()=>c.abort(),10000);const r=await fetch('https://formsubmit.co/ajax/hello@solutionbymh.com',{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)});clearTimeout(to);if(!r.ok)throw 0;hit('feedback');FB.reset();fbok()}
 catch(x){hit('feedback');FB.submit();return}b.disabled=false});
+
+fetch('https://abacus.jasoncameron.dev/get/solutionbymh/downloads').then(r=>r.ok?r.json():null).then(j=>{const n=j&&j.value||0;if(n>=1000){$('dlc-n').textContent=new Intl.NumberFormat(R.lang==='ar'?'ar-SA':'en').format(n)+'+';$('dlc').hidden=false}}).catch(()=>{});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 }
