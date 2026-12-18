@@ -131,10 +131,7 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 .about .g{display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 .about .lb{color:var(--mut);font-size:15px;font-weight:600}
 .about h2{font-size:clamp(30px,4.6vw,56px);max-width:900px}
-.about h2 s{text-decoration:none;color:var(--mut);position:relative}
-.about h2 s::after{content:"";position:absolute;inset-inline:0;top:52%;height:.08em;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .9s .4s ease}
-html[dir=rtl] .about h2 s::after{transform-origin:right}
-.about .in h2 s::after{transform:scaleX(1)}
+.about h2 b{font-weight:800;display:inline-block;min-width:1.2em;text-align:center}
 .about p{color:var(--mut);font-size:clamp(17px,1.6vw,19px);max-width:620px;margin-top:22px}
 .about .sig{color:var(--ink);font-weight:700;margin-top:22px;display:block}
 @media(max-width:720px){.about .g{grid-template-columns:minmax(0,1fr)}}
@@ -142,8 +139,8 @@ html[dir=rtl] .about h2 s::after{transform-origin:right}
 <section class="about" id="about"><div class="w g">
 <span class="lb rv"><span class="e">The founder</span><span class="a">المؤسس</span></span>
 <div class="rv">
-<h2><span class="e">I spent 14 years <s>resizing</s> designing.</span><span class="a">قضيت ١٤ سنة <s>أغيّر مقاسات</s> أصمم.</span></h2>
-<p><span class="e">I'm Magdee Hozyen, a designer in Riyadh. After 14 years of campaigns in Arabic and English, I counted how much of my week went into resizing, renaming and re-exporting. Too much. MH Solution is my answer: small tools that give designers that time back.</span><span class="a">أنا مجدي حُزيّن، مصمم في الرياض. بعد ١٤ سنة من الحملات بالعربي والإنجليزي، حسبت كم من أسبوعي يروح في تغيير المقاسات والأسماء والتصدير. كثير. وMH Solution هو جوابي: أدوات صغيرة ترجّع للمصمم وقته.</span></p>
+<h2><span class="e">1 idea. <b class="ct40">40</b> sizes. 1 designer.<br><span class="l">That math had to change.</span></span><span class="a">فكرة وحدة، <b class="ct40">٤٠</b> مقاس، ومصمم واحد.<br><span class="l">المعادلة لازم تتغير.</span></span></h2>
+<p><span class="e">A designer who turned his own daily headache into tools for every designer.</span><span class="a">مصمم حوّل صداعه اليومي إلى أدوات لكل مصمم.</span></p>
 <span class="sig"><span class="e">Magdee Hozyen, founder</span><span class="a">مجدي حُزيّن، المؤسس</span></span>
 </div>
 </div></section>
@@ -178,6 +175,8 @@ const lit=()=>G.forEach((g,i)=>g.classList.toggle('on',i<on));
 if(still){on=G.length;lit()}else setInterval(()=>{on=on>=G.length+4?0:on+1;lit()},260);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+const AR='٠١٢٣٤٥٦٧٨٩',cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,ar=/[٠-٩]/.test(el.textContent);if(still)return;let n=1;const t=setInterval(()=>{n+=1;el.textContent=ar?String(n).replace(/\d/g,d=>AR[d]):n;if(n>=40)clearInterval(t)},35)}),{threshold:.6});
+document.querySelectorAll('.ct40').forEach(el=>cio.observe(el));
 const F=$('sub'),M=$('sub-msg'),ar=()=>R.lang==='ar';
 F.addEventListener('submit',async e=>{e.preventDefault();const em=$('sub-email');if(!em.checkValidity()){M.textContent=ar()?'اكتب إيميل صحيح.':'Enter a valid email.';return}
 const b=F.querySelector('button');b.disabled=true;M.textContent=ar()?'جاري الإرسال…':'Sending…';
