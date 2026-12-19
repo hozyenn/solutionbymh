@@ -112,6 +112,21 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 @keyframes sw{0%,100%{letter-spacing:0}50%{letter-spacing:.35em}}
 @keyframes pu{0%,100%{transform:scale(.85)}50%{transform:scale(1.05)}}
 @keyframes ty{0%{width:0}60%,100%{width:62%}}
+
+.grid i{container-type:size;overflow:hidden;border:1px dashed var(--ln);background:transparent;border-radius:3px}
+.grid i.on{border:1px solid #0000;background:#FF6A3D;box-shadow:0 8px 20px -12px #000c}
+.grid i.on::after{content:none}
+.ad{position:absolute;inset:0;display:grid;padding:9cqmin;gap:4cqmin;grid-template:"lg lg" auto "hd pr" 1fr "ct pr" auto/minmax(0,1.1fr) minmax(0,1fr);align-items:center;color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;text-align:start;direction:ltr;opacity:0;transform:scale(.9);transition:opacity .35s,transform .35s}
+.on .ad,.art .ad{opacity:1;transform:none}
+.ad .lg{grid-area:lg;display:flex;align-items:center;gap:2.5cqmin;font:700 7cqmin/1 'Space Grotesk',sans-serif;letter-spacing:.1em}
+.ad .lg::before{content:"";width:7cqmin;height:7cqmin;border-radius:50%;border:1.6cqmin solid #fff;box-sizing:border-box;flex:none}
+.ad .hd{grid-area:hd;font:700 17cqmin/.92 'Space Grotesk',sans-serif;letter-spacing:-.03em;align-self:end}
+.ad .hd small{display:block;font-size:.42em;font-weight:500;letter-spacing:0;margin-top:2cqmin;opacity:.92}
+.ad .pr{grid-area:pr;justify-self:center;width:min(100%,58cqh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4EC,#FFC6AC 58%,#EE8A57)}
+.ad .ct{grid-area:ct;justify-self:start;background:#14161A;color:#fff;font:600 5.5cqmin/1 'Space Grotesk',sans-serif;padding:2.6cqmin 4.5cqmin;border-radius:99px;white-space:nowrap}
+@container (aspect-ratio < 0.75){.ad{grid-template:"lg" auto "hd" auto "pr" 1fr "ct" auto/minmax(0,1fr);justify-items:center;text-align:center}.ad .lg{justify-content:center}.ad .hd{align-self:center}.ad .ct{justify-self:center}.ad .pr{width:min(78cqw,34cqh)}}
+@container (aspect-ratio > 1.6){.ad{grid-template:"lg pr" auto "hd pr" 1fr "ct pr" auto/minmax(0,1fr) auto;padding:9cqh 7cqw;gap:3cqh 5cqw}.ad .lg{font-size:9cqh;gap:2.5cqh}.ad .lg::before{width:9cqh;height:9cqh;border-width:2.2cqh}.ad .hd{font-size:27cqh;align-self:center}.ad .hd small{display:none}.ad .pr{width:76cqh}.ad .ct{font-size:8cqh;padding:3.5cqh 6cqh}}
+.grid .mt{position:absolute;top:5cqmin;inset-inline-end:5cqmin;font:600 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0009;padding:3px 5px;border-radius:4px}
 </style>
 <section class="tools" id="tools"><div class="w">
 <div class="sh rv"><h2><span class="e">Our tools</span><span class="a">أدواتنا</span></h2><p style="color:var(--mut)"><span class="e">Built for real studio work.</span><span class="a">مصممة لشغل الاستوديو الحقيقي.</span></p></div>
@@ -191,9 +206,9 @@ $('lang').addEventListener('click',()=>set(R.lang==='ar'?'en':'ar'));
 $('yr').textContent=new Date().getFullYear();
 $('thm').addEventListener('click',()=>{const t=R.dataset.theme==='light'?'dark':'light';R.dataset.theme=t;try{localStorage.setItem('mh-theme',t)}catch(e){}});
 const A=[1,.56,1.9,.6,.8,2.4,1,.35,1.5,.56,1,2];
-$('grid').innerHTML=A.map(r=>`<i style="aspect-ratio:${r}"></i>`).join('');
+const AD='<span class="ad"><b class="lg">LOGO</b><b class="hd">SALE<small>30% OFF</small></b><span class="pr"></span><b class="ct">Shop now</b></span>';$('grid').innerHTML=A.map((r,i)=>`<i style="aspect-ratio:${r}">${AD}${i?'':'<em class="mt">Master</em>'}</i>`).join('');
 const G=[...$('grid').children];let on=0;
-const lit=()=>G.forEach((g,i)=>g.classList.toggle('on',i<on));
+const lit=()=>G.forEach((g,i)=>g.classList.toggle('on',i===0||i<on));
 if(still){on=G.length;lit()}else setInterval(()=>{on=on>=G.length+4?0:on+1;lit()},260);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});

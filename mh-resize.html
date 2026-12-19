@@ -37,6 +37,26 @@ p{margin:0}a{color:inherit}.l{color:var(--acc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}html[lang=en] :is(.pill,.tag,.ph,.pf){font-family:var(--mono);letter-spacing:.02em}
 #mono{display:grid;place-items:center;min-height:40px;width:44px;padding:0;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);cursor:pointer}#mono svg{width:18px;height:18px}#mono[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}html[data-mono]{filter:grayscale(1)}
+
+.flow{margin:0;display:grid;gap:18px;padding:clamp(18px,2.4vw,26px);border:1px solid var(--ln);border-radius:16px;background:color-mix(in srgb,var(--s1) 88%,transparent)}
+.art{position:relative;container-type:size;width:100%;background:#FF6A3D;border-radius:4px;overflow:hidden}
+.art.s::after{content:"";position:absolute;inset:7%;border:1px dashed #ffffffb3;border-radius:2px}
+.fw-top{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px);align-items:center}
+.fw-top .art{aspect-ratio:1}
+.cap{display:grid;gap:2px;margin-top:8px;font-size:13px;line-height:1.35}.cap b{font-weight:600}.cap span{color:var(--mut);font-family:var(--mono);font-size:11.5px}
+html[lang=ar] .cap span{font-family:inherit;font-size:12.5px}
+.fw-k{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--acc)}
+html[lang=ar] .fw-k{font-family:inherit;letter-spacing:0;font-size:13px}
+.fw-r ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px;font-size:14.5px}
+.fw-r li{display:flex;gap:10px;align-items:baseline}.fw-r li::before{content:"✓";color:var(--acc);font-weight:700}
+.fw-line{display:flex;align-items:center;gap:10px;color:var(--mut);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.fw-line::before,.fw-line::after{content:"";flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--ln) 0 6px,transparent 6px 12px)}
+html[lang=ar] .fw-line{font-family:inherit;letter-spacing:0;font-size:13px}
+.fw-out{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(10px,1.6vw,16px);align-items:end}
+.fw-out .fo:nth-child(1) .art{aspect-ratio:9/16}.fw-out .fo:nth-child(2) .art{aspect-ratio:1.91}.fw-out .fo:nth-child(3) .art{aspect-ratio:2.4}
+.js .fw-out .fo{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.flow.in .fw-out .fo{opacity:1;transform:none}.flow.in .fo:nth-child(2){transition-delay:.15s}.flow.in .fo:nth-child(3){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.js .fw-out .fo{opacity:1;transform:none}}
 </style>
 <script>{const r=document.documentElement;r.classList.add('js');let t=null;try{t=localStorage.getItem('mh-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');try{if(localStorage.getItem('mh-mono')==='1')r.dataset.mono='1'}catch(e){}}</script>
 </head>
@@ -82,6 +102,21 @@ MH Solution</a>
 .grid i.on{border-color:var(--lime);background:#5BC8FF24}
 .grid i.on::after{content:"";position:absolute;left:12%;top:14%;width:40%;height:8%;background:var(--lime)}
 @media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.grid{max-width:420px}}
+
+.grid i{container-type:size;overflow:hidden;border:1px dashed var(--ln);background:transparent;border-radius:3px}
+.grid i.on{border:1px solid #0000;background:#FF6A3D;box-shadow:0 8px 20px -12px #000c}
+.grid i.on::after{content:none}
+.ad{position:absolute;inset:0;display:grid;padding:9cqmin;gap:4cqmin;grid-template:"lg lg" auto "hd pr" 1fr "ct pr" auto/minmax(0,1.1fr) minmax(0,1fr);align-items:center;color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;text-align:start;direction:ltr;opacity:0;transform:scale(.9);transition:opacity .35s,transform .35s}
+.on .ad,.art .ad{opacity:1;transform:none}
+.ad .lg{grid-area:lg;display:flex;align-items:center;gap:2.5cqmin;font:700 7cqmin/1 'Space Grotesk',sans-serif;letter-spacing:.1em}
+.ad .lg::before{content:"";width:7cqmin;height:7cqmin;border-radius:50%;border:1.6cqmin solid #fff;box-sizing:border-box;flex:none}
+.ad .hd{grid-area:hd;font:700 17cqmin/.92 'Space Grotesk',sans-serif;letter-spacing:-.03em;align-self:end}
+.ad .hd small{display:block;font-size:.42em;font-weight:500;letter-spacing:0;margin-top:2cqmin;opacity:.92}
+.ad .pr{grid-area:pr;justify-self:center;width:min(100%,58cqh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4EC,#FFC6AC 58%,#EE8A57)}
+.ad .ct{grid-area:ct;justify-self:start;background:#14161A;color:#fff;font:600 5.5cqmin/1 'Space Grotesk',sans-serif;padding:2.6cqmin 4.5cqmin;border-radius:99px;white-space:nowrap}
+@container (aspect-ratio < 0.75){.ad{grid-template:"lg" auto "hd" auto "pr" 1fr "ct" auto/minmax(0,1fr);justify-items:center;text-align:center}.ad .lg{justify-content:center}.ad .hd{align-self:center}.ad .ct{justify-self:center}.ad .pr{width:min(78cqw,34cqh)}}
+@container (aspect-ratio > 1.6){.ad{grid-template:"lg pr" auto "hd pr" 1fr "ct pr" auto/minmax(0,1fr) auto;padding:9cqh 7cqw;gap:3cqh 5cqw}.ad .lg{font-size:9cqh;gap:2.5cqh}.ad .lg::before{width:9cqh;height:9cqh;border-width:2.2cqh}.ad .hd{font-size:27cqh;align-self:center}.ad .hd small{display:none}.ad .pr{width:76cqh}.ad .ct{font-size:8cqh;padding:3.5cqh 6cqh}}
+.grid .mt{position:absolute;top:5cqmin;inset-inline-end:5cqmin;font:600 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0009;padding:3px 5px;border-radius:4px}
 </style>
 <header class="hero" id="top"><div class="w">
 <div>
@@ -132,17 +167,19 @@ html[dir=rtl] .fl li::before{content:"←"}
 <li class="rv"><span><b><span class="e">Export, sorted</span><span class="a">تصدير مرتّب</span></b><span><span class="e">AI, PDF, PNG, JPG, each in its own folder.</span><span class="a">AI وPDF وPNG وJPG، وكل نوع في مجلده الخاص.</span></span></span></li>
 </ul>
 </div>
-<div class="pwrap"><div class="panel rv" aria-label="Animated preview of the MH Resize panel" role="img">
-<div class="ph"><i></i><i></i><i></i><span style="margin-inline-start:8px">MH Resize</span><em class="pv"><span class="e">Preview</span><span class="a">معاينة</span></em></div>
-<div class="pb">
-<div class="chips" id="chips"><span>Digital</span><span>GDN</span><span>POSM</span><span>Flex</span><span>Snapchat</span></div>
-<div class="sl"><label><span class="e">Logo</span><span class="a">الشعار</span><output id="o0">40%</output></label><div class="tr"><b id="b0" style="width:40%"></b></div></div>
-<div class="sl"><label><span class="e">Tagline</span><span class="a">الشعار النصي</span><output id="o1">70%</output></label><div class="tr"><b id="b1" style="width:70%"></b></div></div>
-<div class="sl"><label><span class="e">Main object</span><span class="a">العنصر الرئيسي</span><output id="o2">55%</output></label><div class="tr"><b id="b2" style="width:55%"></b></div></div>
+<figure class="flow rv" role="img" aria-label="One master design becomes a story, a feed ad and a flex banner, each with the right logo, safe areas and Arabic lines.">
+<div class="fw-top">
+<div><div class="art"><span class="ad"><b class="lg">LOGO</b><b class="hd">SALE<small>30% OFF</small></b><span class="pr"></span><b class="ct">Shop now</b></span></div><span class="cap"><b><span class="e">Your design</span><span class="a">تصميمك</span></b><span><span class="e">1 master artboard</span><span class="a">لوحة رئيسية وحدة</span></span></span></div>
+<div class="fw-r"><span class="fw-k"><span class="e">MH Resize applies</span><span class="a">MH Resize يطبّق</span></span>
+<ul><li><span class="e">The right logo for each shape</span><span class="a">الشعار المناسب لكل شكل</span></li><li><span class="e">Safe areas for every format</span><span class="a">هوامش الأمان لكل نوع</span></li><li><span class="e">Arabic split into clean lines</span><span class="a">النص العربي مقسّم صح</span></li><li><span class="e">Files sorted into folders</span><span class="a">الملفات مرتّبة في مجلدات</span></li></ul></div>
 </div>
-<div class="pf"><span id="cnt">12 artboards</span><b><span class="e">Resize all</span><span class="a">جهّز كل المقاسات</span></b></div>
+<div class="fw-line"><span class="e">becomes</span><span class="a">ويصير</span></div>
+<div class="fw-out">
+<div class="fo"><div class="art s"><span class="ad"><b class="lg">LOGO</b><b class="hd">SALE<small>30% OFF</small></b><span class="pr"></span><b class="ct">Shop now</b></span></div><span class="cap"><b><span class="e">Story</span><span class="a">ستوري</span></b><span>1080×1920</span></span></div>
+<div class="fo"><div class="art"><span class="ad"><b class="lg">LOGO</b><b class="hd">SALE<small>30% OFF</small></b><span class="pr"></span><b class="ct">Shop now</b></span></div><span class="cap"><b><span class="e">Feed ad</span><span class="a">إعلان</span></b><span>1200×628</span></span></div>
+<div class="fo"><div class="art s"><span class="ad"><b class="lg">LOGO</b><b class="hd">SALE<small>30% OFF</small></b><span class="pr"></span><b class="ct">Shop now</b></span></div><span class="cap"><b><span class="e">Flex banner</span><span class="a">فلكس</span></b><span><span class="e">6×2.5 m · safe area</span><span class="a">٦×٢٫٥ م · هامش أمان</span></span></span></div>
 </div>
-<p class="pcap rv"><span class="e">A quick look inside the panel. It moves on its own.</span><span class="a">لمحة سريعة من داخل اللوحة، وتتحرك لحالها.</span></p></div>
+</figure>
 </div></section>
 
 <style>
@@ -271,10 +308,10 @@ document.querySelectorAll('a[data-dl]').forEach(a=>a.addEventListener('click',()
 const R=document.documentElement,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const set=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'MH Resize · إم إتش سوليوشن':'MH Resize · MH Solution';try{localStorage.setItem('mh-lang',l)}catch(e){};cnt()};
 const A=[1,.56,1.9,.6,.8,2.4,1,.35,1.5,.56,1,2];
-$('grid').innerHTML=A.map(r=>`<i style="aspect-ratio:${r}"></i>`).join('');
+const AD='<span class="ad"><b class="lg">LOGO</b><b class="hd">SALE<small>30% OFF</small></b><span class="pr"></span><b class="ct">Shop now</b></span>';$('grid').innerHTML=A.map((r,i)=>`<i style="aspect-ratio:${r}">${AD}${i?'':'<em class="mt">Master</em>'}</i>`).join('');
 const G=[...$('grid').children];let on=0;
-const lit=()=>{G.forEach((g,i)=>g.classList.toggle('on',i<on));};
-const cnt=()=>{$('cnt').textContent=R.lang==='ar'?'١٢ مقاس':'12 artboards'};
+const lit=()=>{G.forEach((g,i)=>g.classList.toggle('on',i===0||i<on));};
+const cnt=()=>{};
 let sv=null;try{sv=localStorage.getItem('mh-lang')}catch(e){}
 set(sv||((navigator.language||'').startsWith('ar')?'ar':'en'));
 $('lang').addEventListener('click',()=>set(R.lang==='ar'?'en':'ar'));
@@ -283,11 +320,7 @@ const th=t=>{R.dataset.theme=t;try{localStorage.setItem('mh-theme',t)}catch(e){}
 let st=null;try{st=localStorage.getItem('mh-theme')}catch(e){}
 R.dataset.theme=st||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');
 $('thm').addEventListener('click',()=>th(R.dataset.theme==='light'?'dark':'light'));
-const C=[...$('chips').children];let ci=0;
-const sl=()=>{[0,1,2].forEach(i=>{const v=Math.round(25+Math.random()*70);$('b'+i).style.width=v+'%';$('o'+i).textContent=v+'%'});C.forEach((c,j)=>c.classList.toggle('on',j===ci));ci=(ci+1)%C.length};
-if(still){on=G.length;lit();C[0].classList.add('on')}else{
-setInterval(()=>{on=on>=G.length+4?0:on+1;lit()},260);
-sl();setInterval(sl,2200)}
+if(still){on=G.length;lit()}else{setInterval(()=>{on=on>=G.length+4?0:on+1;lit()},260)}
 
 const FB=$('fbf'),FM=$('fb-msg'),isar=()=>R.lang==='ar',fbok=()=>{FM.textContent=isar()?'وصلتنا ملاحظاتك. شكراً لك!':'Got it. Thank you for the feedback!'};
 if(location.search.includes('feedback=1'))fbok();
