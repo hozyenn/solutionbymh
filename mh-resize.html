@@ -257,7 +257,7 @@ video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto
 .rate input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 #fbf button{justify-self:start;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-#fbf button:hover{border-color:var(--mut)}
+#fbf button{transition:background .2s,color .2s,border-color .2s}#fbf button:hover{border-color:var(--mut)}#fbf:has(#fb-text:valid):has(#fb-email:valid:not(:placeholder-shown)) button{background:var(--lime);border-color:var(--lime);color:#06121C}#fbf:has(#fb-text:valid):has(#fb-email:valid:not(:placeholder-shown)) button:hover{filter:brightness(1.08)}
 .fbn{color:var(--mut);font-size:13px;margin:-6px 0 0}
 #fb-msg{font-size:15px;color:var(--mut)}
 </style>
