@@ -18,21 +18,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Magdee Hozyen">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F6F6F2,#0B0B0F);--s1:light-dark(#FFFFFF,#131319);--s2:light-dark(#ECECE6,#1B1B23);--ln:light-dark(#DEDED7,#2A2A35);--ln2:light-dark(#0B0B0F14,#ffffff0d);--ink:light-dark(#0B0B0F,#F2F2F5);--mut:light-dark(#5E5E6B,#8A8A99);--lime:#B6FF3B;--acc:light-dark(#3F6B00,#B6FF3B)}
+:root{color-scheme:light dark;--bg:light-dark(#F4F7FC,#080B12);--s1:light-dark(#FFFFFF,#0E1320);--s2:light-dark(#E9EEF7,#141B2C);--ln:light-dark(#D5DDEA,#1F2A40);--ln2:light-dark(#080B1214,#ffffff0d);--ink:light-dark(#0A1020,#EAF0FF);--mut:light-dark(#4F5B73,#8C97B0);--lime:#5BC8FF;--acc:light-dark(#0A6FB0,#5BC8FF);--grid:light-dark(#0A10200d,#1F2A4080);--mono:'JetBrains Mono',ui-monospace,monospace}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-html[lang=ar] body{font-family:Cairo,system-ui,sans-serif;font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Space Grotesk',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html[lang=ar] body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:17px}
 html[lang=en] .a,html[lang=ar] .e{display:none!important}
-h1,h2,h3{margin:0;line-height:1.02;font-weight:800;letter-spacing:-.03em}h2{font-size:clamp(30px,4.6vw,52px)}
+h1,h2,h3{margin:0;line-height:1.02;font-weight:600;letter-spacing:-.035em}h2{font-size:clamp(30px,4.6vw,52px)}
 html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{letter-spacing:0;line-height:1.25}
 p{margin:0}a{color:inherit}.l{color:var(--acc)}
 .w{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:80px}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}html[lang=en] :is(.pill,.tag,.ph,.pf){font-family:var(--mono);letter-spacing:.02em}
 </style>
 <script>{const r=document.documentElement;r.classList.add('js');let t=null;try{t=localStorage.getItem('mh-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}</script>
 </head>
@@ -41,17 +42,17 @@ p{margin:0}a{color:inherit}.l{color:var(--acc)}
 <style>
 nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln2)}
 nav .w{display:flex;align-items:center;gap:20px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
 .links{display:flex;gap:4px;margin-inline-start:auto}
 .links a{text-decoration:none;padding:8px 12px;border-radius:8px;color:var(--mut);font-weight:500;font-size:15px}.links a:hover{color:var(--ink)}
-#lang,#thm{min-height:40px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);font:700 14px Cairo,Inter,sans-serif;cursor:pointer}
+#lang,#thm{min-height:40px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);font:600 14px 'IBM Plex Sans Arabic','Space Grotesk',sans-serif;cursor:pointer}
 #thm{display:grid;place-items:center;padding:0;width:44px}#thm svg{width:18px;height:18px}
 :root[data-theme=light] #thm .sun,:root:not([data-theme=light]) #thm .moon{display:none}
 @media(max-width:720px){.links{display:none}#thm{margin-inline-start:auto}}
 </style>
 <nav aria-label="Main"><div class="w">
 <a class="brand" href="./" aria-label="MH Solution home">
-<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" fill="none" stroke="#B6FF3B" stroke-width="1.6"/><g fill="#B6FF3B"><rect x="1" y="1" width="6" height="6"/><rect x="21" y="21" width="6" height="6"/></g><g fill="currentColor"><rect x="21" y="1" width="6" height="6"/><rect x="1" y="21" width="6" height="6"/></g></svg>
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" fill="none" stroke="currentColor" style="color:var(--acc)" stroke-width="1.6"/><g fill="#5BC8FF"><rect x="1" y="1" width="6" height="6"/><rect x="21" y="21" width="6" height="6"/></g><g fill="currentColor"><rect x="21" y="1" width="6" height="6"/><rect x="1" y="21" width="6" height="6"/></g></svg>
 MH Solution</a>
 <div class="links">
 <a href="#tools"><span class="e">Tools</span><span class="a">الأدوات</span></a>
@@ -80,15 +81,15 @@ MH Solution</a>
 .feat:hover{border-color:var(--lime);transform:translateY(-3px)}
 .feat h3{font-size:clamp(34px,5vw,60px);margin:14px 0 12px}
 .feat p{color:var(--mut);font-size:18px;max-width:420px}
-.go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:48px;padding:0 22px;border-radius:10px;background:var(--lime);color:#0B0B0F;font-weight:700}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:26px;min-height:48px;padding:0 22px;border-radius:10px;background:var(--lime);color:#06121C;font-weight:700}
 .go b{transition:transform .3s}.feat:hover .go b{transform:translateX(4px)}
 html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transform:scaleX(-1) translateX(4px)}
-.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:#B6FF3B2e;color:var(--acc)}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:#5BC8FF2e;color:var(--acc)}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:bl 2s infinite}
 .pill.soon{background:var(--s2);color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:start}
 .grid i{display:block;border:1px solid var(--ln);background:var(--s2);transition:border-color .4s,background .4s;position:relative}
-.grid i.on{border-color:var(--lime);background:#B6FF3B24}
+.grid i.on{border-color:var(--lime);background:#5BC8FF24}
 .grid i.on::after{content:"";position:absolute;left:12%;top:14%;width:40%;height:8%;background:var(--lime)}
 .next{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:20px;padding:22px 24px;border:1px dashed var(--ln);border-radius:18px;color:var(--mut)}
 .nt{display:flex;flex-wrap:wrap;align-items:center;gap:12px;flex:1 1 320px}
@@ -163,7 +164,7 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 <style>
 .ct{padding:clamp(72px,10vw,140px) 0 40px;border-top:1px solid var(--ln2);text-align:center}
 .ct .sub{color:var(--mut);font-size:18px;margin-top:14px}
-.ct .m{display:inline-block;margin-top:20px;font-size:clamp(28px,5.6vw,64px);font-weight:800;letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;transition:color .2s}
+.ct .m{display:inline-block;margin-top:20px;font-size:clamp(28px,5.6vw,64px);font-weight:700;letter-spacing:-.03em;text-decoration:none;overflow-wrap:anywhere;transition:color .2s}
 .ct .m:hover{color:var(--acc)}
 footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(64px,9vw,110px);padding-top:20px;border-top:1px solid var(--ln);font-size:14px;color:var(--mut);text-align:start}
