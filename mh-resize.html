@@ -118,7 +118,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 .chips span{font-size:13px;padding:6px 12px;border-radius:8px;background:var(--s2);border:1px solid var(--ln);transition:all .3s}
 .chips span.on{border-color:var(--lime);color:var(--acc)}
 .pf{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--ln);font-size:13px;color:var(--mut)}
-.pf b{background:var(--lime);color:#06121C;padding:8px 14px;border-radius:8px;font-size:13px}
+.pf b{background:transparent;color:var(--acc);border:1px dashed var(--ln);padding:7px 13px;border-radius:8px;font-size:13px;font-weight:500}.panel{cursor:default;user-select:none;-webkit-user-select:none}.panel *{pointer-events:none}.pv{margin-inline-start:auto;font-style:normal;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:inline-flex;align-items:center;gap:6px}.pv::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pvb 1.6s ease-in-out infinite}@keyframes pvb{50%{opacity:.25}}.pwrap{min-width:0;align-self:center}.pcap{margin:12px 2px 0;font-size:13px;color:var(--mut);text-align:center}
 @media(max-width:860px){.tool .w{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="tool" id="tool"><div class="w">
@@ -132,8 +132,8 @@ html[dir=rtl] .fl li::before{content:"←"}
 <li class="rv"><span><b><span class="e">Export, sorted</span><span class="a">تصدير مرتّب</span></b><span><span class="e">AI, PDF, PNG, JPG, each in its own folder.</span><span class="a">AI وPDF وPNG وJPG، وكل نوع في مجلده الخاص.</span></span></span></li>
 </ul>
 </div>
-<div class="panel rv" aria-label="Animated preview of the MH Resize panel" role="img">
-<div class="ph"><i></i><i></i><i></i><span style="margin-inline-start:8px">MH Resize</span></div>
+<div class="pwrap"><div class="panel rv" aria-label="Animated preview of the MH Resize panel" role="img">
+<div class="ph"><i></i><i></i><i></i><span style="margin-inline-start:8px">MH Resize</span><em class="pv"><span class="e">Preview</span><span class="a">معاينة</span></em></div>
 <div class="pb">
 <div class="chips" id="chips"><span>Digital</span><span>GDN</span><span>POSM</span><span>Flex</span><span>Snapchat</span></div>
 <div class="sl"><label><span class="e">Logo</span><span class="a">الشعار</span><output id="o0">40%</output></label><div class="tr"><b id="b0" style="width:40%"></b></div></div>
@@ -142,6 +142,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 </div>
 <div class="pf"><span id="cnt">12 artboards</span><b><span class="e">Resize all</span><span class="a">جهّز كل المقاسات</span></b></div>
 </div>
+<p class="pcap rv"><span class="e">A quick look inside the panel. It moves on its own.</span><span class="a">لمحة سريعة من داخل اللوحة، وتتحرك لحالها.</span></p></div>
 </div></section>
 
 <style>
