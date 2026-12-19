@@ -201,7 +201,7 @@ video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto
 .sec{margin:16px 0 0;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px}.sec h3{font-size:17px;margin:0 0 4px}.sec>p{color:var(--mut);font-size:15px;margin:0 0 14px}.sec .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.sec h4{font-size:15px;margin:0 0 6px;color:var(--acc)}.sec ol{margin:0;padding-inline-start:20px;color:var(--mut);font-size:15px;line-height:1.6}
 .dlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;margin-top:36px}
 .dlg video{display:block;width:100%;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--ln);background:#000}
-.dls{display:grid;gap:10px}.dls .btn{justify-content:space-between}.dls small{color:var(--mut);font-weight:500}
+.dls{display:grid;gap:10px}.dls .btn{justify-content:space-between}.dls small{color:var(--mut);font-weight:500}.dls .dlb{transition:background .2s,color .2s,border-color .2s,transform .2s}.dls .dlb:hover,.dls .dlb:focus-visible,.dls .dlb.on{background:var(--lime);border-color:var(--lime);color:#06121C}.dls .dlb:hover small,.dls .dlb:focus-visible small,.dls .dlb.on small{color:#06121C}
 .dls a.gh{color:var(--mut);font-size:14px;margin-top:6px}
 @media(max-width:860px){.dlg{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -210,8 +210,8 @@ video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto
 <div class="dlg rv">
 <video class="vw" controls preload="none" playsinline poster="media/explanation.jpg?v=3"><source src="media/explanation.mp4?v=3" type="video/mp4"></video><video class="vv" controls preload="none" playsinline poster="media/explanation-v.jpg?v=2"><source src="media/explanation-v.mp4?v=2" type="video/mp4"></video>
 <div class="dls">
-<a class="btn p" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Mac.zip" data-dl="mac"><span><span class="e">Download for Mac</span><span class="a">حمّلها لماك</span></span><small style="color:#06121C">macOS</small></a>
-<a class="btn p" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Windows.zip" data-dl="win"><span><span class="e">Download for Windows</span><span class="a">حمّلها لويندوز</span></span><small style="color:#06121C">Windows</small></a>
+<a class="btn dlb" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Mac.zip" data-dl="mac"><span><span class="e">Download for Mac</span><span class="a">حمّلها لماك</span></span><small>macOS</small></a>
+<a class="btn dlb" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Windows.zip" data-dl="win"><span><span class="e">Download for Windows</span><span class="a">حمّلها لويندوز</span></span><small>Windows</small></a>
 <p id="dlc" hidden style="color:var(--mut);font-size:14px;margin:2px 0 0"><b id="dlc-n" style="color:var(--ink)"></b> <span class="e">downloads so far</span><span class="a">تحميل حتى الآن</span></p>
 </div>
 </div>
@@ -337,5 +337,6 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)
 </script>
 <script>{const r=document.documentElement,b=document.getElementById('mono');if(b){const s=()=>b.setAttribute('aria-pressed',r.dataset.mono?'true':'false');s();b.addEventListener('click',()=>{if(r.dataset.mono){delete r.dataset.mono}else{r.dataset.mono='1'}try{localStorage.setItem('mh-mono',r.dataset.mono?'1':'0')}catch(e){}s()})}}</script>
 <script>document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})},true)</script>
+<script>document.querySelectorAll('.dlb').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('.dlb').forEach(b=>b.classList.toggle('on',b===a))))</script>
 </body>
 </html>
