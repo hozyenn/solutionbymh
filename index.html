@@ -33,7 +33,7 @@ p{margin:0}a{color:inherit}.l{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:80px}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
-body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}html[lang=en] :is(.pill,.tag,.ph,.pf){font-family:var(--mono);letter-spacing:.02em}
+:is(.hero,.ct){position:relative;isolation:isolate}:is(.hero,.ct)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:radial-gradient(ellipse 75% 80% at 50% 45%,#000 25%,transparent 100%);mask-image:radial-gradient(ellipse 75% 80% at 50% 45%,#000 25%,transparent 100%)}html[lang=en] :is(.pill,.tag,.ph,.pf){font-family:var(--mono);letter-spacing:.02em}
 #mono{display:grid;place-items:center;min-height:40px;width:44px;padding:0;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);cursor:pointer}#mono svg{width:18px;height:18px}#mono[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}html[data-mono]{filter:grayscale(1)}
 </style>
 <script>{const r=document.documentElement;r.classList.add('js');let t=null;try{t=localStorage.getItem('mh-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');try{if(localStorage.getItem('mh-mono')==='1')r.dataset.mono='1'}catch(e){}}</script>
@@ -114,19 +114,19 @@ html[dir=rtl] .go b{transform:scaleX(-1)}html[dir=rtl] .feat:hover .go b{transfo
 @keyframes ty{0%{width:0}60%,100%{width:62%}}
 
 .grid i{container-type:size;overflow:hidden;border:1px dashed var(--ln);background:transparent;border-radius:3px}
-.grid i.on{border:1px solid #0000;background:#FF6A3D;box-shadow:0 8px 20px -12px #000c}
+:root{--ad-bg:light-dark(#EAF6FE,#0F2134);--ad-ln:light-dark(#BFE3F8,#1D4263);--ad-ink:light-dark(#0B4F7E,#CFEBFF);--ad-mut:light-dark(#5F9FC8,#6FAFD8);--ad-pr:light-dark(#C7E8FB,#1A456B);--ad-cta:#5BC8FF;--ad-cta-ink:#06121C}.grid i.on{border:1px solid var(--ad-ln);background:var(--ad-bg);box-shadow:none}
 .grid i.on::after{content:none}
-.ad{position:absolute;inset:0;display:grid;padding:9cqmin;gap:4cqmin;grid-template:"lg lg" auto "hd pr" 1fr "ct pr" auto/minmax(0,1.1fr) minmax(0,1fr);align-items:center;color:#fff;font-family:'Space Grotesk',system-ui,sans-serif;text-align:start;direction:ltr;opacity:0;transform:scale(.9);transition:opacity .35s,transform .35s}
+.ad{position:absolute;inset:0;display:grid;padding:9cqmin;gap:4cqmin;grid-template:"lg lg" auto "hd pr" 1fr "ct pr" auto/minmax(0,1.1fr) minmax(0,1fr);align-items:center;color:var(--ad-ink);font-family:'Space Grotesk',system-ui,sans-serif;text-align:start;direction:ltr;opacity:0;transform:scale(.9);transition:opacity .35s,transform .35s}
 .on .ad,.art .ad{opacity:1;transform:none}
 .ad .lg{grid-area:lg;display:flex;align-items:center;gap:2.5cqmin;font:700 7cqmin/1 'Space Grotesk',sans-serif;letter-spacing:.1em}
-.ad .lg::before{content:"";width:7cqmin;height:7cqmin;border-radius:50%;border:1.6cqmin solid #fff;box-sizing:border-box;flex:none}
-.ad .hd{grid-area:hd;font:700 17cqmin/.92 'Space Grotesk',sans-serif;letter-spacing:-.03em;align-self:end}
-.ad .hd small{display:block;font-size:.42em;font-weight:500;letter-spacing:0;margin-top:2cqmin;opacity:.92}
-.ad .pr{grid-area:pr;justify-self:center;width:min(100%,58cqh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF4EC,#FFC6AC 58%,#EE8A57)}
-.ad .ct{grid-area:ct;justify-self:start;background:#14161A;color:#fff;font:600 5.5cqmin/1 'Space Grotesk',sans-serif;padding:2.6cqmin 4.5cqmin;border-radius:99px;white-space:nowrap}
+.ad .lg::before{content:"";width:7cqmin;height:7cqmin;border-radius:50%;border:1.6cqmin solid currentColor;box-sizing:border-box;flex:none}
+.ad .hd{grid-area:hd;font:600 16cqmin/.92 'Space Grotesk',sans-serif;letter-spacing:-.03em;align-self:end}
+.ad .hd small{display:block;font-size:.42em;font-weight:500;letter-spacing:0;margin-top:2cqmin;opacity:.7}
+.ad .pr{grid-area:pr;justify-self:center;width:min(100%,58cqh);aspect-ratio:1;border-radius:50%;background:var(--ad-pr)}
+.ad .ct{grid-area:ct;justify-self:start;background:var(--ad-cta);color:var(--ad-cta-ink);font:600 5.5cqmin/1 'Space Grotesk',sans-serif;padding:2.6cqmin 4.5cqmin;border-radius:99px;white-space:nowrap}
 @container (aspect-ratio < 0.75){.ad{grid-template:"lg" auto "hd" auto "pr" 1fr "ct" auto/minmax(0,1fr);justify-items:center;text-align:center}.ad .lg{justify-content:center}.ad .hd{align-self:center}.ad .ct{justify-self:center}.ad .pr{width:min(78cqw,34cqh)}}
 @container (aspect-ratio > 1.6){.ad{grid-template:"lg pr" auto "hd pr" 1fr "ct pr" auto/minmax(0,1fr) auto;padding:9cqh 7cqw;gap:3cqh 5cqw}.ad .lg{font-size:9cqh;gap:2.5cqh}.ad .lg::before{width:9cqh;height:9cqh;border-width:2.2cqh}.ad .hd{font-size:27cqh;align-self:center}.ad .hd small{display:none}.ad .pr{width:76cqh}.ad .ct{font-size:8cqh;padding:3.5cqh 6cqh}}
-.grid .mt{position:absolute;top:5cqmin;inset-inline-end:5cqmin;font:600 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#0009;padding:3px 5px;border-radius:4px}
+.grid .mt{position:absolute;top:5cqmin;inset-inline-end:5cqmin;font:600 9px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ad-cta-ink);background:var(--ad-cta);padding:3px 5px;border-radius:4px}
 </style>
 <section class="tools" id="tools"><div class="w">
 <div class="sh rv"><h2><span class="e">Our tools</span><span class="a">أدواتنا</span></h2><p style="color:var(--mut)"><span class="e">Built for real studio work.</span><span class="a">مصممة لشغل الاستوديو الحقيقي.</span></p></div>

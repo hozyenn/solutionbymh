@@ -25,7 +25,7 @@ p{margin:0}a{color:inherit}.l{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:80px}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
-body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed}html[lang=en] :is(.pill,.tag,.ph,.pf){font-family:var(--mono);letter-spacing:.02em}
+html[lang=en] :is(.pill,.tag,.ph,.pf){font-family:var(--mono);letter-spacing:.02em}
 #mono{display:grid;place-items:center;min-height:40px;width:44px;padding:0;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);cursor:pointer}#mono svg{width:18px;height:18px}#mono[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}html[data-mono]{filter:grayscale(1)}
 </style>
 <script>{const r=document.documentElement;r.classList.add('js');let t=null;try{t=localStorage.getItem('mh-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');try{if(localStorage.getItem('mh-mono')==='1')r.dataset.mono='1'}catch(e){}}</script>
