@@ -189,6 +189,7 @@ html[dir=rtl] .fl li::before{content:"←"}
 video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto;margin-inline:auto;display:block}@media (max-width:700px){video.vw{display:none!important}}@media (min-width:701px){video.vv{display:none!important}}</style>
 <section class="vid" id="features-video"><div class="w rv">
 <video class="vw" controls preload="none" playsinline poster="media/features.jpg?v=3"><source src="media/features.mp4?v=3" type="video/mp4"></video><video class="vv" controls preload="none" playsinline poster="media/features-v.jpg?v=2"><source src="media/features-v.mp4?v=2" type="video/mp4"></video>
+<p class="dlv"><span class="e">Version</span><span class="a">إصدار</span> <b id="dlv">4.1</b> · <span class="e">Free</span><span class="a">ببلاش</span></p>
 <p><span class="e">See every feature in action.</span><span class="a">شوف كل المميزات وهي شغالة.</span></p>
 </div></section>
 
@@ -248,14 +249,14 @@ html[dir=rtl] #fbf button svg{transform:scaleX(-1)}html[dir=rtl] #fbf button:hov
 #fbf:has(#fb-text:valid):has(#fb-email:valid:not(:placeholder-shown)) button{background:var(--lime);border-color:var(--lime);color:#06121C}
 #fb-msg:empty{display:none}
 @media (prefers-reduced-motion:reduce){.fc,.fc:hover,#fbf button svg{transition:none;transform:none}}
-</style>
+.dlv{margin:4px 0 0;font-size:14px;color:var(--mut)}.dlv b{color:var(--ink);font-family:var(--mono);font-weight:500}</style>
 <section class="inst" id="install"><div class="w">
 <h2 class="rv"><span class="e">Installed in <span class="l">2 minutes.</span></span><span class="a">جاهزة في <span class="l">دقيقتين.</span></span></h2>
 <div class="dlg rv">
 <video class="vw" controls preload="none" playsinline poster="media/explanation.jpg?v=3"><source src="media/explanation.mp4?v=3" type="video/mp4"></video><video class="vv" controls preload="none" playsinline poster="media/explanation-v.jpg?v=2"><source src="media/explanation-v.mp4?v=2" type="video/mp4"></video>
 <div class="dls">
-<a class="btn dlb" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Mac.zip" data-dl="mac"><span><span class="e">Download for Mac</span><span class="a">حمّلها للماك</span></span><small>macOS</small></a>
-<a class="btn dlb" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-Windows.zip" data-dl="win"><span><span class="e">Download for Windows</span><span class="a">حمّلها للويندوز</span></span><small>Windows</small></a>
+<a class="btn dlb" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-4.1-Mac.zip" data-dl="mac"><span><span class="e">Download for Mac</span><span class="a">حمّلها للماك</span></span><small>macOS</small></a>
+<a class="btn dlb" href="https://github.com/hozyenn/mh-resize/raw/main/dist/MH-Resize-4.1-Windows.zip" data-dl="win"><span><span class="e">Download for Windows</span><span class="a">حمّلها للويندوز</span></span><small>Windows</small></a>
 <p id="dlc" hidden style="color:var(--mut);font-size:14px;margin:2px 0 0"><b id="dlc-n" style="color:var(--ink)"></b> <span class="e">downloads so far</span><span class="a">تحميل لحد دلوقتي</span></p>
 </div>
 </div>
@@ -380,5 +381,6 @@ ph=()=>{const on=[...F.querySelectorAll('.chip input:checked')];const src=on.len
 F.querySelectorAll('.chip input').forEach(c=>c.addEventListener('change',ph));
 new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});ph();
 F.addEventListener('submit',()=>{document.getElementById('fb-topics').value=[...F.querySelectorAll('.chip input:checked')].map(c=>c.value).join(', ')},true)}}</script>
+<script>fetch('https://raw.githubusercontent.com/hozyenn/mh-resize/main/dist/latest.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.version)return;const B='https://github.com/hozyenn/mh-resize/raw/main/dist/',m={mac:j.mac,win:j.windows};document.querySelectorAll('a[data-dl]').forEach(a=>{const f=m[a.dataset.dl];if(f)a.href=B+encodeURIComponent(f)});const v=document.getElementById('dlv');if(v)v.textContent=j.version}).catch(()=>{})</script>
 </body>
 </html>
