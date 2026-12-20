@@ -195,6 +195,7 @@ video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto
 
 <style>
 .inst{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
+.hv{margin:48px 0 8px}.hv h3{margin:0 0 16px}.hvs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.hvs figure{margin:0}.hvs video{width:100%;aspect-ratio:16/9;border-radius:12px;border:1px solid var(--ln2);background:#fff;display:block}.hvs figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-weight:600}.hvs figcaption a{font-weight:500;color:var(--mut)}@media (max-width:700px){.hvs{grid-template-columns:1fr}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:22px}
 .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#5BC8FF2e;color:var(--acc);font-weight:700;margin-bottom:14px}
@@ -266,6 +267,13 @@ html[dir=rtl] #fbf button svg{transform:scaleX(-1)}html[dir=rtl] #fbf button:hov
 <li class="rv"><b><span class="e">Run the installer</span><span class="a">شغّل ملف التثبيت</span></b><p><span class="e">Mac: Install on Mac.command. Windows: Install on Windows.bat.</span><span class="a">ماك: Install on Mac.command. ويندوز: Install on Windows.bat.</span></p></li>
 <li class="rv"><b><span class="e">Open</span><span class="a">افتحها</span></b><p>Window › Extensions › MH Resize Free Full</p></li>
 </ol>
+<div class="hv rv">
+<h3><span class="e">Watch how to install</span><span class="a">شوف طريقة التثبيت</span></h3>
+<div class="hvs">
+<figure><video controls preload="none" playsinline poster="media/install-mac.jpg?v=1"><source src="media/install-mac.mp4?v=1" type="video/mp4"></video><figcaption>Mac <a href="media/install-mac.mp4?v=1" download="How to install MH Resize on Mac.mp4"><span class="e">Download video</span><span class="a">حمّل الفيديو</span></a></figcaption></figure>
+<figure><video controls preload="none" playsinline poster="media/install-win.jpg?v=1"><source src="media/install-win.mp4?v=1" type="video/mp4"></video><figcaption>Windows <a href="media/install-win.mp4?v=1" download="How to install MH Resize on Windows.mp4"><span class="e">Download video</span><span class="a">حمّل الفيديو</span></a></figcaption></figure>
+</div>
+</div>
 <div class="sec rv">
 <h3><span class="e">If your computer blocks the installer</span><span class="a">لو جهازك منع ملف التثبيت</span></h3>
 <p><span class="e">This is normal for small independent tools. MH Resize works offline and doesn't touch your files. Allow it once:</span><span class="a">ده طبيعي مع الأدوات المستقلة الصغيرة. MH Resize بتشتغل من غير إنترنت ومش بتلمس ملفاتك. اسمح لها مرة واحدة بس:</span></p>
@@ -279,6 +287,7 @@ html[dir=rtl] #fbf button svg{transform:scaleX(-1)}html[dir=rtl] #fbf button:hov
 <div><h4>Windows</h4><ol>
 <li><span class="e">If "Windows protected your PC" appears, click More info.</span><span class="a">لو ظهرت رسالة "Windows protected your PC"، دوس More info.</span></li>
 <li><span class="e">Click Run anyway.</span><span class="a">دوس Run anyway.</span></li>
+<li><span class="e">Run it from the unzipped folder, not from inside the ZIP. If it still fails, send the "Install log.txt" file next to the installer to hello@solutionbymh.com.</span><span class="a">شغّله من المجلد بعد فك الضغط، مش من جوه ملف الـ ZIP. ولو ما اشتغلش، ابعت ملف "Install log.txt" اللي جنب ملف التثبيت على hello@solutionbymh.com.</span></li>
 </ol></div>
 </div>
 </div>
