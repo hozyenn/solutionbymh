@@ -204,6 +204,50 @@ video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto
 .dls{display:grid;gap:10px}.dls .btn{justify-content:space-between}.dls small{color:var(--mut);font-weight:500}.dls .dlb{transition:background .2s,color .2s,border-color .2s,transform .2s}.dls .dlb:hover,.dls .dlb:focus-visible,.dls .dlb.on{background:var(--lime);border-color:var(--lime);color:#06121C}.dls .dlb:hover small,.dls .dlb:focus-visible small,.dls .dlb.on small{color:#06121C}
 .dls a.gh{color:var(--mut);font-size:14px;margin-top:6px}
 @media(max-width:860px){.dlg{grid-template-columns:minmax(0,1fr)}}
+
+.fb .w.fbw{max-width:1120px}.fbw{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
+@media (max-width:820px){.fbw{grid-template-columns:minmax(0,1fr)}}
+.fbi{position:sticky;top:96px}
+@media (max-width:820px){.fbi{position:static}}
+.fbk{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+html[lang=ar] .fbk{font-family:inherit;letter-spacing:0;font-size:14px}
+.fbi .sub{margin-top:14px}
+.sig{display:flex;align-items:center;gap:12px;margin-top:26px}
+.sig .av{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ad-bg,#5BC8FF22);border:1px solid var(--ad-ln,var(--ln));color:var(--acc);font:600 14px/1 var(--mono);flex:none}
+.sig b{display:block;font-size:15px}.sig small{display:block;color:var(--mut);font-size:13px}
+#fbf{display:grid;gap:22px;padding:clamp(20px,3vw,32px);border:1px solid var(--ln);border-radius:18px;background:var(--s1)}
+#fbf fieldset{border:0;padding:0;margin:0;min-width:0}
+#fbf legend{float:left;width:100%;padding:0;margin-bottom:10px;font-size:15px;font-weight:600}
+#fbf legend small{font-weight:400;color:var(--mut);font-size:13px;margin-inline-start:6px}
+#fbf input[type=radio],#fbf input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px}
+.fbr .opts{clear:both;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fc{display:grid;justify-items:center;gap:6px;padding:12px 4px 10px;border-radius:12px;border:1px solid var(--ln);color:var(--mut);cursor:pointer;transition:color .15s,border-color .15s,background .15s,transform .15s}
+.fc b{font-size:12.5px;font-weight:500}
+.fc:hover{color:var(--ink);transform:translateY(-2px)}
+.fbr input:checked+.fc{color:var(--acc);border-color:var(--lime);background:color-mix(in srgb,var(--lime) 12%,transparent)}
+.fbr input:focus-visible+.fc,.chip input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+.fbt .cl{clear:both;display:flex;flex-wrap:wrap;gap:8px}
+.chip>span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:99px;border:1px dashed var(--ln);color:var(--mut);font-size:14px;cursor:pointer;transition:all .15s}
+.chip>span:hover{color:var(--ink);border-color:var(--mut)}
+.chip input:checked+span{border-style:solid;border-color:var(--lime);color:var(--acc);background:color-mix(in srgb,var(--lime) 12%,transparent)}
+.msg textarea{width:100%;box-sizing:border-box;min-height:130px;padding:14px 16px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.msg textarea:focus{outline:none;border-color:var(--mut)}
+.ml{margin:0;font-size:17px;line-height:2.4;color:var(--mut)}
+.ml label{display:inline}
+.ml input{width:min(13ch,100%);min-height:36px;padding:0 4px;margin:0 6px;border:0;border-bottom:1.5px dashed var(--ln);background:none;color:var(--ink);font:inherit;font-size:17px;font-weight:600;border-radius:0}
+.ml input[type=email]{width:min(19ch,100%)}
+.ml input:focus{outline:none;border-bottom:1.5px solid var(--acc)}
+.ml input::placeholder{color:var(--mut);opacity:.6;font-weight:400}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fbs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.fbs .fbn{margin:0}
+#fbf button{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+#fbf button svg{transition:transform .2s}
+#fbf button:hover{border-color:var(--mut)}#fbf button:hover svg{transform:translateX(3px)}
+html[dir=rtl] #fbf button svg{transform:scaleX(-1)}html[dir=rtl] #fbf button:hover svg{transform:scaleX(-1) translateX(3px)}
+#fbf:has(#fb-text:valid):has(#fb-email:valid:not(:placeholder-shown)) button{background:var(--lime);border-color:var(--lime);color:#06121C}
+#fb-msg:empty{display:none}
+@media (prefers-reduced-motion:reduce){.fc,.fc:hover,#fbf button svg{transition:none;transform:none}}
 </style>
 <section class="inst" id="install"><div class="w">
 <h2 class="rv"><span class="e">Installed in <span class="l">2 minutes.</span></span><span class="a">جاهزة خلال <span class="l">دقيقتين.</span></span></h2>
@@ -243,43 +287,36 @@ video.vv{aspect-ratio:9/16!important;width:min(100%,420px)!important;height:auto
 .fb{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--ln2)}
 .fb .w{max-width:760px}
 .fb .sub{margin-top:12px}
-#fbf{display:grid;gap:14px;margin-top:28px}
-#fbf label{display:grid;gap:6px;font-size:14px;font-weight:600}
-#fbf input,#fbf textarea{min-height:46px;padding:10px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:inherit;font-size:16px;font-weight:400}
-#fbf textarea{min-height:130px;resize:vertical}
-#fbf input:focus,#fbf textarea:focus{outline:none;border-color:var(--mut)}
-.rate{border:0;padding:0;margin:0;min-width:0}
-.rate .opts{clear:both;display:flex;flex-wrap:wrap;gap:6px}
-.rate legend{float:left;width:100%;font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
-.rate input{position:absolute;opacity:0;width:1px;height:1px}
-.rate .opts span{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);font-size:20px;color:var(--mut);cursor:pointer;transition:all .15s}
-.rate input:checked+span{border-color:var(--lime);color:var(--acc);background:#5BC8FF24}
-.rate input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-#fbf button{justify-self:start;min-height:48px;padding:0 22px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
-#fbf button{transition:background .2s,color .2s,border-color .2s}#fbf button:hover{border-color:var(--mut)}#fbf:has(#fb-text:valid):has(#fb-email:valid:not(:placeholder-shown)) button{background:var(--lime);border-color:var(--lime);color:#06121C}#fbf:has(#fb-text:valid):has(#fb-email:valid:not(:placeholder-shown)) button:hover{filter:brightness(1.08)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}#fbf button:hover{border-color:var(--mut)}
 .fbn{color:var(--mut);font-size:13px;margin:-6px 0 0}
 #fb-msg{font-size:15px;color:var(--mut)}
 </style>
-<section class="fb" id="feedback"><div class="w">
-<h2 class="rv"><span class="e">Tried it? <span class="l">Tell us.</span></span><span class="a">جرّبتها؟ <span class="l">علّمنا.</span></span></h2>
-<p class="sub rv"><span class="e">What works, what's missing, what broke. Every message is read, and it shapes the next version.</span><span class="a">وش اللي عجبك، وش الناقص، ووش اللي ما اشتغل. نقرأ كل رسالة، وهي اللي تشكّل الإصدار الجاي.</span></p>
+<section class="fb" id="feedback"><div class="w fbw">
+<div class="fbi rv">
+<span class="fbk"><span class="e">Feedback</span><span class="a">رأيك</span></span>
+<h2><span class="e">How was your <span class="l">first resize?</span></span><span class="a">كيف كانت <span class="l">أول تجربة؟</span></span></h2>
+<p class="sub"><span class="e">Good, bad or weird, I want to hear it. I read every message myself, and the best ideas end up in the next version.</span><span class="a">حلوة أو سيئة أو غريبة، أبي أسمعها. أقرأ كل رسالة بنفسي، وأحلى الأفكار تدخل الإصدار الجاي.</span></p>
+<div class="sig"><span class="av" aria-hidden="true">MH</span><span><b><span class="e">Magdee Hozyen</span><span class="a">مجدي حُزيّن</span></b><small><span class="e">Founder, MH Solution</span><span class="a">مؤسس MH Solution</span></small></span></div>
+</div>
 <form id="fbf" class="rv" action="https://formsubmit.co/hello@solutionbymh.com" method="POST">
 <input type="hidden" name="_subject" value="MH Resize feedback">
 <input type="hidden" name="_next" value="https://solutionbymh.com/mh-resize.html?feedback=1#feedback">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_autoresponse" value="Thanks for trying MH Resize and taking the time to write. We read every message, and if you need a reply we&#x27;ll get back to you soon.&#10;&#10;شكراً إنك جربت MH Resize وأخذت من وقتك وكتبت لنا. نقرأ كل رسالة، ولو تحتاج رد بنتواصل معك قريب.&#10;&#10;— Magdee Hozyen, MH Solution&#10;solutionbymh.com">
 <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-<fieldset class="rate"><legend><span class="e">How useful is MH Resize?</span><span class="a">قد إيش MH Resize مفيدة لك؟</span></legend>
-<div class="opts"><label><input type="radio" name="rating" value="1" id="r1"><span aria-label="1">1</span></label><label><input type="radio" name="rating" value="2" id="r2"><span aria-label="2">2</span></label><label><input type="radio" name="rating" value="3" id="r3"><span aria-label="3">3</span></label><label><input type="radio" name="rating" value="4" id="r4"><span aria-label="4">4</span></label><label><input type="radio" name="rating" value="5" id="r5"><span aria-label="5">5</span></label></div>
+<input type="hidden" name="topics" id="fb-topics">
+<fieldset class="fbr"><legend><span class="e">How did MH Resize treat you?</span><span class="a">كيف كانت معك MH Resize؟</span></legend>
+<div class="opts"><label><input type="radio" name="rating" value="1" id="r1"><span class="fc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 16.5q3.5-3 7 0"/></svg><b><span class="e">Rough</span><span class="a">تعبتني</span></b></span></label><label><input type="radio" name="rating" value="2" id="r2"><span class="fc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 15.5h7"/></svg><b><span class="e">Meh</span><span class="a">مو مرة</span></b></span></label><label><input type="radio" name="rating" value="3" id="r3"><span class="fc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8.5 14.8q3.5 1.6 7 0"/></svg><b><span class="e">Okay</span><span class="a">تمام</span></b></span></label><label><input type="radio" name="rating" value="4" id="r4"><span class="fc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M8 14q4 3.6 8 0"/></svg><b><span class="e">Good</span><span class="a">حلوة</span></b></span></label><label><input type="radio" name="rating" value="5" id="r5"><span class="fc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/><path d="M7.5 13.5q4.5 5 9 0z" fill="currentColor"/></svg><b><span class="e">Love it</span><span class="a">خطيرة</span></b></span></label></div>
 </fieldset>
-<label for="fb-text"><span><span class="e">Your feedback</span><span class="a">ملاحظاتك</span></span><textarea id="fb-text" name="message" required></textarea></label>
-<div class="two">
-<label for="fb-name"><span><span class="e">Name (optional)</span><span class="a">الاسم (اختياري)</span></span><input id="fb-name" name="name" autocomplete="name"></label>
-<label for="fb-email"><span><span class="e">Your email</span><span class="a">إيميلك</span></span><input id="fb-email" type="email" name="email" autocomplete="email" placeholder="name@email.com" required></label>
-</div>
-<button type="submit"><span class="e">Send feedback</span><span class="a">أرسل ملاحظاتك</span></button>
-<p class="fbn"><span class="e">You'll get a quick confirmation by email.</span><span class="a">بتوصلك رسالة تأكيد على إيميلك.</span></p>
+<fieldset class="fbt"><legend><span class="e">What's it about? <small>Pick any</small></span><span class="a">عن إيش؟ <small>اختر اللي يناسبك</small></span></legend>
+<div class="cl"><label class="chip"><input type="checkbox" value="Saved me time" data-ph-e="What did it save you from? Tell me about the project." data-ph-a="وش المشروع اللي وفّرت فيه وقتك؟ احكِ لي."><span><span class="e">Saved me time</span><span class="a">وفّرت وقتي</span></span></label><label class="chip"><input type="checkbox" value="Found a bug" data-ph-e="What happened, and what did you expect instead?" data-ph-a="وش اللي صار؟ ووش كنت متوقّع يصير؟"><span><span class="e">Found a bug</span><span class="a">لقيت مشكلة</span></span></label><label class="chip"><input type="checkbox" value="Need a size" data-ph-e="Which size or format should be in the list?" data-ph-a="وش المقاس أو النوع اللي تبيه يكون موجود؟"><span><span class="e">Need a size</span><span class="a">أبي مقاس</span></span></label><label class="chip"><input type="checkbox" value="Arabic text" data-ph-e="How did your Arabic tagline come out?" data-ph-a="كيف طلع معك النص العربي؟"><span><span class="e">Arabic text</span><span class="a">النص العربي</span></span></label><label class="chip"><input type="checkbox" value="Idea for a new tool" data-ph-e="Which design chore should I fix next?" data-ph-a="وش الشغلة المملة اللي تبيني أحلّها بعدها؟"><span><span class="e">Idea for a new tool</span><span class="a">فكرة أداة جديدة</span></span></label></div>
+</fieldset>
+<label for="fb-text" class="msg"><span class="vh"><span class="e">Your message</span><span class="a">رسالتك</span></span><textarea id="fb-text" name="message" required placeholder="Tell me anything: a bug, a size you need, or just hi." data-ph-e="Tell me anything: a bug, a size you need, or just hi." data-ph-a="قل لي أي شي: مشكلة، مقاس تحتاجه، أو بس سلام."></textarea></label>
+<p class="ml"><span class="e">I'm</span><span class="a">أنا</span>
+<label for="fb-name"><span class="vh"><span class="e">Your name (optional)</span><span class="a">اسمك (اختياري)</span></span><input id="fb-name" name="name" autocomplete="name" placeholder="your name" data-ph-e="your name" data-ph-a="اسمك"></label><span class="e">, reply to me at</span><span class="a">، ردّوا علي على</span>
+<label for="fb-email"><span class="vh"><span class="e">Your email</span><span class="a">إيميلك</span></span><input id="fb-email" type="email" name="email" autocomplete="email" placeholder="name@email.com" required dir="ltr"></label><span>.</span></p>
+<div class="fbs"><button type="submit"><span class="e">Send to Magdee</span><span class="a">أرسلها لمجدي</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p class="fbn"><span class="e">You'll get a quick confirmation by email.</span><span class="a">بتوصلك رسالة تأكيد على إيميلك.</span></p></div>
 <p id="fb-msg" role="status"></p>
 </form>
 </div></section>
@@ -338,5 +375,10 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)
 <script>{const r=document.documentElement,b=document.getElementById('mono');if(b){const s=()=>b.setAttribute('aria-pressed',r.dataset.mono?'true':'false');s();b.addEventListener('click',()=>{if(r.dataset.mono){delete r.dataset.mono}else{r.dataset.mono='1'}try{localStorage.setItem('mh-mono',r.dataset.mono?'1':'0')}catch(e){}s()})}}</script>
 <script>document.addEventListener('play',e=>{if(e.target.tagName!=='VIDEO')return;document.querySelectorAll('video').forEach(v=>{if(v!==e.target&&!v.paused)v.pause()})},true)</script>
 <script>document.querySelectorAll('.dlb').forEach(a=>a.addEventListener('click',()=>document.querySelectorAll('.dlb').forEach(b=>b.classList.toggle('on',b===a))))</script>
+<script>{const F=document.getElementById('fbf');if(F){const T=document.getElementById('fb-text'),ar=()=>document.documentElement.lang==='ar',
+ph=()=>{const on=[...F.querySelectorAll('.chip input:checked')];const src=on.length?on[on.length-1]:T;T.placeholder=src.dataset[ar()?'phA':'phE'];const n=document.getElementById('fb-name');n.placeholder=n.dataset[ar()?'phA':'phE']};
+F.querySelectorAll('.chip input').forEach(c=>c.addEventListener('change',ph));
+new MutationObserver(ph).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});ph();
+F.addEventListener('submit',()=>{document.getElementById('fb-topics').value=[...F.querySelectorAll('.chip input:checked')].map(c=>c.value).join(', ')},true)}}</script>
 </body>
 </html>
