@@ -3,16 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MH Solution</title>
-<meta name="description" content="MH Solution makes plugins and apps that take the boring part of design off your desk.">
+<title>MH Solution · Illustrator plugins and tools for designers</title>
+<meta name="description" content="MH Solution makes free plugins and tools for designers. Start with MH Resize: turn one Adobe Illustrator design into every campaign size, from social posts to flex prints.">
 <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png?v=2" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
 <link rel="canonical" href="https://solutionbymh.com/">
+<link rel="alternate" hreflang="en" href="https://solutionbymh.com/">
+<link rel="alternate" hreflang="ar" href="https://solutionbymh.com/ar/">
+<link rel="alternate" hreflang="x-default" href="https://solutionbymh.com/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MH Solution">
 <meta property="og:title" content="MH Solution: tools that do the boring part of design">
-<meta property="og:description" content="MH Solution makes plugins and apps that take the boring part of design off your desk.">
+<meta property="og:description" content="MH Solution makes free plugins and tools for designers. Start with MH Resize: turn one Adobe Illustrator design into every campaign size, from social posts to flex prints.">
 <meta property="og:url" content="https://solutionbymh.com/">
 <meta property="og:image" content="https://solutionbymh.com/assets/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,6 +42,7 @@ p{margin:0}a{color:inherit}.l{color:var(--acc)}
 #mono{display:grid;place-items:center;min-height:40px;width:44px;padding:0;border-radius:8px;border:1px solid var(--ln);background:none;color:var(--ink);cursor:pointer}#mono svg{width:18px;height:18px}#mono[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}html[data-mono]{filter:grayscale(1)}
 </style>
 <script>{const r=document.documentElement;r.classList.add('js');let t=null;try{t=localStorage.getItem('mh-theme')}catch(e){}r.dataset.theme=t||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');try{if(localStorage.getItem('mh-mono')==='1')r.dataset.mono='1'}catch(e){}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solutionbymh.com/#org","name":"MH Solution","url":"https://solutionbymh.com/","logo":"https://solutionbymh.com/assets/icon-512.png","email":"hello@solutionbymh.com","founder":{"@type":"Person","name":"Magdee Hozyen","alternateName":"مجدي حُزيّن"},"sameAs":["https://www.instagram.com/solutionbymh/","https://www.linkedin.com/company/147156943/","https://www.youtube.com/@solutionbymh"]},{"@type":"WebSite","@id":"https://solutionbymh.com/#site","url":"https://solutionbymh.com/","name":"MH Solution","inLanguage":["en","ar"],"publisher":{"@id":"https://solutionbymh.com/#org"}}]}</script>
 </head>
 <body>
 
@@ -196,13 +202,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 {
 const AB='https://abacus.jasoncameron.dev/hit/solutionbymh/',hit=k=>{try{fetch(AB+k,{keepalive:true,mode:'cors'}).catch(()=>{})}catch(e){}};
 try{if(!sessionStorage.getItem('mh-v')){sessionStorage.setItem('mh-v','1');hit('visits')}}catch(e){hit('visits')}
-hit('views-'+(location.pathname.replace(/^\/|\.html$/g,'')||'home'));
+hit('views-'+(location.pathname.replace(/^\/(ar\/)?|\.html$/g,'')||'home'));
 document.querySelectorAll('a[data-dl]').forEach(a=>a.addEventListener('click',()=>{hit('dl-'+a.dataset.dl);hit('downloads')}));
 const R=document.documentElement,$=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const set=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'إم إتش سوليوشن':'MH Solution';try{localStorage.setItem('mh-lang',l)}catch(e){}};
+const set=l=>{R.lang=l;R.dir=l==='ar'?'rtl':'ltr';try{localStorage.setItem('mh-lang',l)}catch(e){}};
 let sv=null;try{sv=localStorage.getItem('mh-lang')}catch(e){}
-set(sv||((navigator.language||'').startsWith('ar')?'ar':'en'));
-$('lang').addEventListener('click',()=>set(R.lang==='ar'?'en':'ar'));
+const ALT='/ar/'+location.pathname.replace(/^\/|index\.html$/g,'');
+if((sv||((navigator.language||'').startsWith('ar')?'ar':'en'))==='ar'&&!/[?&]lang=en\b/.test(location.search)){location.replace(ALT+location.search+location.hash)}else{set('en')}
+$('lang').addEventListener('click',()=>{try{localStorage.setItem('mh-lang','ar')}catch(e){}location.href=ALT+location.hash});
 $('yr').textContent=new Date().getFullYear();
 $('thm').addEventListener('click',()=>{const t=R.dataset.theme==='light'?'dark':'light';R.dataset.theme=t;try{localStorage.setItem('mh-theme',t)}catch(e){}});
 const A=[1,.56,1.9,.6,.8,2.4,1,.35,1.5,.56,1,2];

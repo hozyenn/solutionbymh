@@ -1,0 +1,23 @@
+# MH Solution
+
+> MH Solution (solutionbymh.com) is a small studio by designer Magdee Hozyen that makes free plugins and tools for designers. Its first product is MH Resize, a free Adobe Illustrator plugin that turns one design into every campaign size.
+
+## MH Resize
+
+- [MH Resize page (English)](https://solutionbymh.com/mh-resize.html): features, download for Mac and Windows, install steps, videos and FAQ.
+- [MH Resize page (Arabic)](https://solutionbymh.com/ar/mh-resize.html): the same page in Arabic.
+
+Key facts:
+- Free for personal and commercial work. No account. Works offline, inside Adobe Illustrator 2022 (version 26) or newer, on macOS and Windows.
+- Turns one master artboard into 100+ campaign sizes: social media, Google display ads (GDN), POSM and flex prints. Custom sizes can be added.
+- Picks the right logo for each shape (wide, vertical or normal), keeps safe areas for flex, POSM, social and Snapchat, splits Arabic taglines into 1 to 3 lines with optional kashida, and exports AI, PDF, PNG and JPG into sorted folders.
+- Doesn't touch the original files.
+- Download: https://solutionbymh.com/mh-resize.html#install
+
+## About
+
+- [Home (English)](https://solutionbymh.com/) · [Home (Arabic)](https://solutionbymh.com/ar/)
+- Founder: Magdee Hozyen (مجدي حُزيّن), designer with 14+ years in brand and visual communications across Egypt and Saudi Arabia.
+- Contact: hello@solutionbymh.com
+- Instagram: https://www.instagram.com/solutionbymh/ · LinkedIn: https://www.linkedin.com/company/147156943/ · YouTube: https://www.youtube.com/@solutionbymh
+- [Terms and licence](https://solutionbymh.com/terms.html) · [Privacy](https://solutionbymh.com/privacy.html)

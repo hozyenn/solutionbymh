@@ -1,0 +1,19 @@
+name: Build Arabic pages
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'mh-resize.html', 'tools/build_ar.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_ar.py
+      - run: |
+          git config user.name "MH Solution bot"
+          git config user.email "hello@solutionbymh.com"
+          git add ar
+          git diff --cached --quiet || (git commit -m "Rebuild Arabic pages" && git push)
