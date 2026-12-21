@@ -39,6 +39,27 @@ def faq_ar(s):
         out.append({"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}})
     return out
 
+def drop_english(html):
+    """Remove every <span class="e">…</span> (nested spans included) outside scripts and styles:
+    on the Arabic page the language button goes to the English page, so the English text is not needed."""
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>)', html, flags=re.S)
+    for i in range(0, len(parts), 2):
+        t, out, pos = parts[i], [], 0
+        while True:
+            a = t.find('<span class="e">', pos)
+            if a < 0:
+                out.append(t[pos:]); break
+            out.append(t[pos:a]); depth, j = 0, a
+            for m in re.finditer(r'<span\b[^>]*>|</span>', t[a:]):
+                depth += 1 if m.group(0) != '</span>' else -1
+                if depth == 0:
+                    j = a + m.end(); break
+            else:
+                j = len(t)
+            pos = j
+        parts[i] = ''.join(out)
+    return ''.join(parts)
+
 def build(src, name):
     m = PAGES[name]
     s = src
@@ -68,7 +89,7 @@ def build(src, name):
     s, n = EN_INIT_RE.subn(lambda _: AR_INIT, s, count=1)
     if not n:
         sys.exit(name + ': language start-up code not found; update tools/build_ar.py')
-    return s
+    return drop_english(s)
 
 def main(root='.'):
     os.makedirs(os.path.join(root, 'ar'), exist_ok=True)
