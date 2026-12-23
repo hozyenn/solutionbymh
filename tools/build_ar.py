@@ -20,7 +20,7 @@ PAGES = {
     'mh-resize.html': dict(
         en='/mh-resize.html', ar='/ar/mh-resize.html',
         title='MH Resize · إضافة مجانية لـ Illustrator تحوّل تصميمك لأكتر من ١٠٠ مقاس',
-        desc='حوّل تصميم واحد في Adobe Illustrator لأكتر من ١٠٠ مقاس: سوشيال، إعلانات جوجل، مطبوعات نقاط البيع والفلكس. لوجو مناسب لكل شكل، هوامش أمان، ونص عربي متقسّم صح. ببلاش للماك والويندوز.',
+        desc='أداة مجانية لتغيير المقاسات في Adobe Illustrator: حوّل تصميم واحد لأكتر من ١٠٠ مقاس: سوشيال، إعلانات جوجل، مطبوعات نقاط البيع والفلكس. لوجو مناسب لكل شكل، هوامش أمان، ونص عربي متقسّم صح. للماك والويندوز.',
         og='MH Resize لـ Adobe Illustrator: تصميم واحد، وكل المقاسات',
         next=('https://solutionbymh.com/mh-resize.html?', 'https://solutionbymh.com/ar/mh-resize.html?')),
 }

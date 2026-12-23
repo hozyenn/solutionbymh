@@ -4,7 +4,7 @@
 
 ## MH Resize
 
-- [MH Resize page (English)](https://solutionbymh.com/mh-resize.html): features, download for Mac and Windows, install steps, videos and FAQ.
+- [MH Resize page (English)](https://solutionbymh.com/mh-resize.html): a free resizing tool for Adobe Illustrator that resizes one design (artboard) to many sizes. Features, download for Mac and Windows, install steps, videos and FAQ.
 - [MH Resize page (Arabic)](https://solutionbymh.com/ar/mh-resize.html): the same page in Arabic.
 
 Key facts:
